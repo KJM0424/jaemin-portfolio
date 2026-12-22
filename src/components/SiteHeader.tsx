@@ -12,13 +12,13 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link href="/" className="font-bold tracking-tight no-underline">
           {profile.name}
         </Link>
         <nav aria-label="주요 메뉴">
-          <ul className="flex items-center gap-4 text-sm sm:gap-6">
+          <ul className="flex items-center gap-4 text-sm md:gap-6">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-muted no-underline hover:text-ink">

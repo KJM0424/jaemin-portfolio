@@ -58,22 +58,22 @@ export default async function CasePage({ params }: Props) {
   if (!doc) notFound();
 
   return (
-    <Container className="py-10 sm:py-14">
+    <Container className="py-16 md:py-24">
       <OtherCases current={doc.slug} all={all} />
 
-      <header className="mt-10 border-b border-border pb-10">
+      <header className="mt-8 border-b border-border pb-8 md:mt-12 md:pb-12">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{doc.title}</h1>
+          <h1 className="type-h1">{doc.title}</h1>
           {doc.status ? (
-            <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted">
+            <span className="rounded border border-border px-2 text-sm font-medium text-muted">
               {doc.status}
             </span>
           ) : null}
         </div>
-        {doc.subtitle ? <p className="mt-3 text-lg text-muted">{doc.subtitle}</p> : null}
-        {doc.summary ? <p className="mt-6 max-w-[var(--prose-max)]">{doc.summary}</p> : null}
+        {doc.subtitle ? <p className="type-h4 mt-3 text-muted">{doc.subtitle}</p> : null}
+        {doc.summary ? <p className="metric mt-6 max-w-[var(--prose-max)]">{doc.summary}</p> : null}
 
-        <dl className="mt-6 grid grid-cols-[4rem_1fr] gap-x-4 gap-y-2 text-sm">
+        <dl className="mt-6 grid grid-cols-[4rem_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
           {doc.period ? (
             <>
               <dt className="text-muted">기간</dt>
@@ -83,10 +83,10 @@ export default async function CasePage({ params }: Props) {
           {doc.stack.length > 0 ? (
             <>
               <dt className="text-muted">기술</dt>
-              <dd>
-                <ul className="flex flex-wrap gap-1.5">
+              <dd className="min-w-0">
+                <ul className="flex flex-wrap gap-2">
                   {doc.stack.map((item) => (
-                    <li key={item} className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-xs">
+                    <li key={item} className="rounded border border-border bg-surface px-2 font-mono text-sm">
                       {item}
                     </li>
                   ))}
@@ -97,7 +97,7 @@ export default async function CasePage({ params }: Props) {
         </dl>
       </header>
 
-      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[12rem_minmax(0,1fr)]">
+      <div className="mt-8 grid grid-cols-1 gap-8 md:mt-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
         {/* 고정 6단계 목차 */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <p className="text-sm font-medium text-muted">이 케이스의 순서</p>
@@ -125,7 +125,7 @@ export default async function CasePage({ params }: Props) {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block rounded border border-border px-3 py-1.5 text-accent no-underline hover:border-accent"
+                    className="inline-block rounded border border-border px-3 py-2 text-accent no-underline transition-[border-color] duration-150 hover:border-accent"
                   >
                     {link.label}
                   </a>
@@ -136,7 +136,7 @@ export default async function CasePage({ params }: Props) {
         </article>
       </div>
 
-      <div className="mt-16 border-t border-border pt-8">
+      <div className="mt-16 border-t border-border pt-8 md:mt-24">
         <OtherCases current={doc.slug} all={all} />
       </div>
     </Container>

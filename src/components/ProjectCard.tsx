@@ -6,20 +6,31 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
   return (
     <Link
       href={`/cases/${project.slug}`}
-      className="group flex h-full flex-col justify-between gap-6 rounded-lg border border-border bg-surface p-6 no-underline transition-colors hover:border-accent"
+      className="card flex h-full flex-col justify-between gap-6 bg-surface p-5 no-underline md:p-6"
     >
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-lg font-bold">{project.title}</h3>
+          <h3 className="type-h3">{project.title}</h3>
           {project.badge ? (
-            <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted">
+            <span className="rounded border border-border px-2 text-sm font-medium text-muted">
               {project.badge}
             </span>
           ) : null}
         </div>
         <p className="text-sm text-muted">{project.subtitle}</p>
+        {project.summary ? <p>{project.summary}</p> : null}
+        {project.metrics && project.metrics.length > 0 ? (
+          <dl className="mt-2 flex flex-col gap-3 border-t border-border pt-4">
+            {project.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt className="text-sm text-muted">{metric.label}</dt>
+                <dd className="type-h3 metric text-accent">{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
       </div>
-      <span className="text-sm text-accent">
+      <span className="text-sm font-medium text-accent">
         케이스 보기 <span aria-hidden="true">→</span>
       </span>
     </Link>

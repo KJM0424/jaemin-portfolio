@@ -179,7 +179,6 @@ AI가 결제 줄 전체를 누르면 펼쳐진다고 보고했지만, 직접 앱
 
 - [GitHub 저장소 (travel-bill-wanted1)](https://github.com/KJM0424/travel-bill-wanted1)
 - [배포 서비스 (travill.streamlit.app)](https://travill.streamlit.app/)
-- [1차 발표 자료 (PDF)](https://github.com/KJM0424/travel-bill-wanted1/blob/main/docs/presentation/travill.pdf)
 - [AI 활용 기록 (docs/ai-log.md)](https://github.com/KJM0424/travel-bill-wanted1/blob/main/docs/ai-log.md)
 - [인식 지시문 v1 (prompts/v1.md)](https://github.com/KJM0424/travel-bill-wanted1/blob/main/prompts/v1.md)
 - [인식 지시문 v2 (prompts/v2.md)](https://github.com/KJM0424/travel-bill-wanted1/blob/main/prompts/v2.md)

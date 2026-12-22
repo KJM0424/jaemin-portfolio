@@ -1,7 +1,7 @@
 # DESIGN.md
 
-> 문서 상태: 초안 (사용자 선택 대기 — 색·글꼴 확정 후 src/app/globals.css 교체)
-> 작성: 2026-12-22. 확정되면 사이트(`src/app/globals.css`), 케이스 본문(`.prose-case`), 발표 자료(`docs/presentation/index.html`)가 이 값만 쓴다. 여기 없는 색이나 크기는 새로 만들지 않는다.
+> 문서 상태: 확정 (팔레트 A안, Pretendard 로컬 로드 반영)
+> 작성: 2026-12-22. 사이트(`src/app/globals.css`), 케이스 본문(`.prose-case`), 발표 자료(`docs/presentation/index.html`)가 이 값만 쓴다. 여기 없는 색이나 크기는 새로 만들지 않는다.
 
 ## 1. 디자인 방향
 
@@ -25,7 +25,7 @@
 - 파생 색을 더 만들지 않는다. 비율(3%, 62%, 12%)도 바꾸지 않는다.
 - 버튼처럼 강조색 면 위에 글자를 올릴 때는 글자색으로 `--bg`를 쓴다.
 
-### 팔레트 A안 (추천)
+### 팔레트 A안 (확정)
 
 | 토큰 | 값 | 이름 |
 |---|---|---|
@@ -36,9 +36,9 @@
 | `--muted` (파생) | `#6E6E6F` | |
 | `--border` (파생) | `#DFDFDE` | |
 
-추천 이유: GitHub 프로필 README의 초록 계열(틸) 색과 이어져, 프로필에서 사이트로 넘어와도 같은 사람의 자료로 읽힌다. 순백보다 살짝 따뜻한 바탕이라 긴 케이스 글을 읽을 때 눈부심이 적다.
+고른 이유: GitHub 프로필 README의 초록 계열(틸) 색과 이어져, 프로필에서 사이트로 넘어와도 같은 사람의 자료로 읽힌다. 순백보다 살짝 따뜻한 바탕이라 긴 케이스 글을 읽을 때 눈부심이 적다.
 
-### 팔레트 B안 (대안)
+### 팔레트 B안 (쓰지 않음, 비교용 기록)
 
 | 토큰 | 값 | 이름 |
 |---|---|---|
@@ -69,7 +69,7 @@
 - 두 안 모두 글자 조합은 AA를 넘는다. 가장 낮은 값은 카드 안 보조 글자(A안 4.59, B안 4.69)라 `--muted`를 이보다 옅게 만들지 않는다.
 - `--border`는 장식 선이라 글자 대비 기준을 받지 않는다. 입력칸 테두리처럼 모양을 알아봐야 하는 선에는 `--border` 대신 `--muted`를 쓴다(비텍스트 3:1 기준).
 
-`[사용자 선택: A안 / B안]`
+확정: 팔레트 A안. `src/app/globals.css` `:root`에 `--bg: #FAFAF9`, `--ink: #18181B`, `--accent: #0F766E`로 반영했다.
 
 ## 3. 글꼴
 
@@ -78,10 +78,10 @@
 | 본문·제목 | `"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif` |
 | 코드·숫자 | `"JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace` |
 
-- Pretendard는 대부분 컴퓨터에 깔려 있지 않다. 지금 `globals.css`는 외부 글꼴을 불러오지 않아 사실상 시스템 글꼴로 보인다. 확정할 때 둘 중 하나를 고른다.
-  - **글꼴 A안 (추천)**: Pretendard 웹 글꼴 파일을 레포 안에 두고 `next/font/local`로 불러온다. 어느 기기에서나 같은 모양으로 보이고 외부 CDN 호출이 없다.
-  - **글꼴 B안**: 불러오지 않고 위 스택 그대로 둔다. 맥에서는 Apple SD Gothic Neo, 윈도우에서는 Noto Sans KR 또는 맑은 고딕으로 보인다.
-  - `[사용자 선택: 글꼴 A안 / 글꼴 B안]`
+- Pretendard는 대부분 컴퓨터에 깔려 있지 않아 레포 안 파일로 불러온다. 아래 글꼴 A안으로 확정했다.
+  - **글꼴 A안 (확정)**: Pretendard 웹 글꼴 파일을 레포 안에 두고 `next/font/local`로 불러온다. 어느 기기에서나 같은 모양으로 보이고 외부 CDN 호출이 없다.
+  - 글꼴 B안 (쓰지 않음): 불러오지 않고 위 스택 그대로 둔다. 맥에서는 Apple SD Gothic Neo, 윈도우에서는 Noto Sans KR 또는 맑은 고딕으로 보인다.
+  - 확정: 글꼴 A안. `src/app/fonts/PretendardVariable.woff2`(SIL OFL 1.1, 같은 폴더 `Pretendard-LICENSE.txt`)를 `src/app/layout.tsx`에서 `next/font/local`로 불러와 `--font-pretendard` 변수로 연결하고, 본문 스택 맨 앞에 `var(--font-pretendard)`를 둔다.
 - JetBrains Mono는 불러오지 않는다. 없으면 SFMono-Regular, Menlo 순서로 넘어간다.
 - 수치 비교표(정확도, 지연 시간, 테스트 수)에는 `font-variant-numeric: tabular-nums`를 적용해 자릿수를 세로로 맞춘다.
 - 한글 줄바꿈은 `word-break: keep-all`을 유지한다(지금 `globals.css`와 같음).
@@ -114,7 +114,7 @@
 | 표 | Small (0.875rem) |
 | 코드 | Code |
 
-지금 `globals.css`의 `.prose-case h2`(1.375rem), `h3`(1.125rem)는 이 대응과 같다. 표 글자(지금 0.9375rem)만 0.875rem으로 바꾼다.
+`globals.css`의 `.prose-case h2`(1.375rem), `h3`(1.125rem), 표 글자(0.875rem, `tabular-nums`)가 이 대응과 같다.
 
 ## 5. 여백과 레이아웃
 
