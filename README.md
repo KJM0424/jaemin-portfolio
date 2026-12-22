@@ -72,7 +72,7 @@ npm run build        # 배포용 빌드
 
 ## 5. AI 사용 지도
 
-"만든 도구"의 작업자는 모두 Claude Code(`claude-opus-5-5`)입니다. 작업 ID는 [`docs/ai-log.md`](docs/ai-log.md)의 위임 기록과 같습니다. Wave 6(`T6-` 작업)은 작업자 보고 뒤 오케스트레이터 검증을 기다리는 상태입니다.
+"만든 도구"의 작업자는 모두 Claude Code(`claude-opus-5-5`)입니다. 작업 ID는 [`docs/ai-log.md`](docs/ai-log.md)의 위임 기록과 같습니다. Wave 6(`T6-` 작업 3건)까지 오케스트레이터 검증을 마쳤고, `submit/` 정리(`T7-submit-pack`)만 검증을 기다리는 상태입니다.
 
 | 부분 | 만든 도구 | 쓴 프롬프트·스킬 | 사람이 결정한 것 |
 |---|---|---|---|
@@ -82,18 +82,19 @@ npm run build        # 배포용 빌드
 | 브랜드 · 디자인 기준 (`brand.md`, `DESIGN.md`) | `T1-1` 완료. Claude Code 작업자 초안(한 줄 소개 2안, 팔레트 2안 제안) | [`03_brand_design.md`](prompts/03_brand_design.md) | 한 줄 소개 A안, 대표 역량 3개, 글꼴 Pretendard 로컬 로드 |
 | 확정 디자인 사이트 반영 (`src/`) | `T2-1` 완료. Claude Code 작업자 적용, 작업자가 1440px 캡처에서 표 가림 CSS 결함 발견·수정 | [`08_apply_brand_design_site.md`](prompts/08_apply_brand_design_site.md) | 결정 게이트 확정 값(한 줄 소개 A안, 대표 역량 3개, 글꼴, 케이스 숫자)을 사이트에 반영하기 |
 | 단일 컬럼 개편 · 3색 시안 (`brand.md`, `DESIGN.md`, `src/`) | `T5-redesign` 완료. Claude Code 작업자 개편과 3색 시안 실렌더 캡처 | [`11_redesign_deslop.md`](prompts/11_redesign_deslop.md) | Vercel 1차 배포 화면을 보고 AI가 만든 티를 걷어내도록 지시, 3색 시안 비교 뒤 시안 3 딥 슬레이트(`#FAFAFA` / `#171717` / `#1E3A5F`) 확정 |
-| 시안 3 적용 · 마감 정리 | `T6-theme3-polish` Wave 6, 검증 대기 | [`13_apply_theme3_and_polish.md`](prompts/13_apply_theme3_and_polish.md) | 시안 3 딥 슬레이트 확정 |
+| 시안 3 적용 · 마감 정리 | `T6-theme3-polish` 완료. Claude Code 작업자 적용, 오케스트레이터 `git diff` 대조와 빌드 직접 실행 | [`13_apply_theme3_and_polish.md`](prompts/13_apply_theme3_and_polish.md) | 시안 3 딥 슬레이트 확정 |
 | 케이스 2 (`content/cases/travill-v2.md`) | `T2-2` 완료. Claude Code 작업자 원고, 오케스트레이터 출처 26건 대조 | [`04_case_travill_v2.md`](prompts/04_case_travill_v2.md) | 1차와 2차를 버전별 케이스로 나누기, 케이스에 넣을 숫자 유지 |
 | 케이스 1 (`content/cases/travill-v1.md`) | `T2-3` 완료. Claude Code 작업자 원고, 오케스트레이터 출처 24건 대조 | [`05_case_travill_v1.md`](prompts/05_case_travill_v1.md) | 케이스 숫자 유지, 1차 발표 자료 PDF 링크 제외 |
 | 역량 매트릭스 (`docs/역량매트릭스_김재민.md`) | `T3-1` 완료. Claude Code 작업자 작성. 공고 목록은 오케스트레이터가 공개 Notion 트래커에서 정리 | [`06_competency_matrix.md`](prompts/06_competency_matrix.md) | 공고 출처로 본인 Notion 지원 현황 트래커 지정 |
 | 이력서 기준 문서 동기화 | `T5-resume-sync` 완료. Claude Code 작업자가 매트릭스 보조 근거와 영상 대본을 맞춤 | [`12_resume_sync_docs.md`](prompts/12_resume_sync_docs.md) | 최신 피드백 반영 이력서를 기준 자료로 지정 |
-| README · 위임 로그 | `T4-1` 완료. `T6-docs-final` 갱신은 Wave 6, 검증 대기 | [`09_readme_delegation_log.md`](prompts/09_readme_delegation_log.md), [`14_final_plan_readme_log.md`](prompts/14_final_plan_readme_log.md) | AI 사용 지도 4열과 위임 로그 6칸 형식(기획 원본에 직접 적음) |
+| README · 위임 로그 | `T4-1` 완료. `T6-docs-final` 갱신 완료 | [`09_readme_delegation_log.md`](prompts/09_readme_delegation_log.md), [`14_final_plan_readme_log.md`](prompts/14_final_plan_readme_log.md) | AI 사용 지도 4열과 위임 로그 6칸 형식(기획 원본에 직접 적음) |
 | 시연 영상 대본 (`docs/영상대본.md`) | `T4-3` 완료. Claude Code 작업자 작성 | [`10_demo_script.md`](prompts/10_demo_script.md) | 첫 화면, 케이스, 휴대폰 화면 순서. 녹화는 본인이 직접 |
-| 발표 자료 PDF (`docs/presentation/`) | `T6-presentation-pdf` Wave 6, 검증 대기 | [`15_presentation_pdf.md`](prompts/15_presentation_pdf.md) | 7분 구성(기획 원본에 직접 적음), 시안 3 딥 슬레이트 |
-| 최종 프로젝트 기획 (`docs/최종기획_김재민.md`) | `T6-docs-final` 빈칸 양식 작성, Wave 6 검증 대기. 내용은 주제 미정(빈칸 양식으로 유지) | [`14_final_plan_readme_log.md`](prompts/14_final_plan_readme_log.md) | 주제를 정하지 않고 빈칸으로 두기. 주제 선택과 진행 모두 본인 |
+| 발표 자료 PDF (`docs/presentation/`) | `T6-presentation-pdf` 완료. Claude Code 작업자 제작, 오케스트레이터 슬라이드 10장 육안 확인 | [`15_presentation_pdf.md`](prompts/15_presentation_pdf.md) | 7분 구성(기획 원본에 직접 적음), 시안 3 딥 슬레이트 |
+| 최종 프로젝트 기획 (`docs/최종기획_김재민.md`) | `T6-docs-final` 완료. 빈칸 양식 작성, 내용은 주제 미정(빈칸 양식으로 유지) | [`14_final_plan_readme_log.md`](prompts/14_final_plan_readme_log.md) | 주제를 정하지 않고 빈칸으로 두기. 주제 선택과 진행 모두 본인 |
+| 제출 사본 정리 (`submit/`) | `T7-submit-pack` 검증 대기 | [`16_submit_package.md`](prompts/16_submit_package.md) | 제출 파일 구성과 파일명 규칙(역량매트릭스·최종기획에 "발표" 미포함), Google Drive 업로드는 본인이 직접 |
 
 - [`docs/ai-log.md`](docs/ai-log.md)에는 작업마다 준 프롬프트 파일을 기록했습니다. 작업자별 스킬 사용은 기록하지 않아서 표에 적지 않았습니다.
-- Wave 6 작업(`T6-theme3-polish`, `T6-docs-final`, `T6-presentation-pdf`)은 검증이 끝나면 결과를 `docs/ai-log.md`와 위임 로그에 옮깁니다.
+- Wave 6 작업(`T6-theme3-polish`, `T6-docs-final`, `T6-presentation-pdf`)은 검증을 마쳐 위임 로그에 옮겼습니다(검증 완료 15건). `T7-submit-pack`은 검증이 끝나면 `docs/ai-log.md`에 결과를 적습니다.
 
 ## 6. 검증과 공개 보안 원칙
 
