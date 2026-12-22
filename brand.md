@@ -125,7 +125,7 @@ B안을 고를 때 첫 문장: "문제를 작게 나눠 하나씩 확인하고 �
 | 함께 쓴 도구 | PyTorch, PyTorch Geometric | GCN-LSTM 졸업프로젝트 |
 
 - `CLAUDE.md`가 "협업"을 쓰지 않는 말로 정해, 두 번째 구분 이름을 "함께 쓴 도구"로 바꿨다.
-- 숙련도 퍼센트나 막대는 쓰지 않는다(`DESIGN.md` 7장).
+- 숙련도 퍼센트나 막대는 쓰지 않는다(`DESIGN.md` 6장).
 
 ### AI를 쓰는 방식
 
@@ -143,7 +143,7 @@ B안을 고를 때 첫 문장: "문제를 작게 나눠 하나씩 확인하고 �
 | 1차 13장 v1 76.9% → v2 92.3%, 원인 두 가지, 한계 | `travel-bill-wanted1` README "평가 결과" |
 | 1차 AI 실수 12건, 결제 줄 버튼 100px 사례 | `travel-bill-wanted1` `docs/ai-log.md` 6장 사례 12 |
 | 2차 13장 84.6% → 92.3%, 사진 5장 100%, "나아진 것은 전체 평가셋을 잰 점" | `travill` README "평가 결과" |
-| 2차 첫 인식 14.7초 → 5.8초, 7장 측정 | `travill` README "배포 서버 지연", `docs/ai-log.md` 02:39 행 |
+| 2차 첫 인식 14.7초 → 5.8초, 7장 측정 | `travill` README "배포 서버 지연", `docs/ai-log.md` 지연 조사 행 |
 | 2차 RLS, 토큰 해시·프래그먼트, 오류 코드 | `travill` README "구조", "데이터와 개인정보", "코드에 있는 오류 코드" |
 | 2차 AI 실수 18건, 사용자가 짚은 항목 | `travill` `docs/ai-log.md` |
 | 처음 보는 사람 검토 24건 중 22건 수정, CORS | `travill` README "안정성" |

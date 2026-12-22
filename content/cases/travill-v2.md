@@ -2,7 +2,7 @@
 slug: travill-v2
 title: "Travill 2차"
 subtitle: "링크 하나로 함께 보는 여행 정산 · Next.js + FastAPI + Supabase"
-period: "2026.12.01 (하루)"
+period: "2026.12"
 status: ""
 stack:
   - Next.js
@@ -75,7 +75,7 @@ web/  Next.js (Vercel)  ──HTTPS──▶  backend/  FastAPI (Render)  ──
 
 ## 과정
 
-2026년 12월 1일 하루 동안 진행했습니다. Claude Fable 메인 세션이 설계 문서·API 계약·결과 합치기를 맡았고, Claude Opus 5.5 작업자 5개가 Orca 워크트리(같은 저장소를 작업자마다 별도 폴더로 나눠 동시에 고치는 공간)에서 병렬로 일했습니다. 트랙 사이의 경계는 계약 문서 `docs/design.md`로 정하고, API 작업자 지시에 "계약을 바꿔야 하면 멈추고 물을 것"을 넣었습니다. 그래도 API와 인식 두 트랙이 같은 이름의 설정·오류 파일을 각자 만들어 합칠 때 충돌 5건이 났고, API 트랙 기준으로 정리했습니다.
+Claude Fable 메인 세션이 설계 문서·API 계약·결과 합치기를 맡았고, Claude Opus 5.5 작업자 5개가 Orca 워크트리(같은 저장소를 작업자마다 별도 폴더로 나눠 동시에 고치는 공간)에서 병렬로 일했습니다. 트랙 사이의 경계는 계약 문서 `docs/design.md`로 정하고, API 작업자 지시에 "계약을 바꿔야 하면 멈추고 물을 것"을 넣었습니다. 그래도 API와 인식 두 트랙이 같은 이름의 설정·오류 파일을 각자 만들어 합칠 때 충돌 5건이 났고, API 트랙 기준으로 정리했습니다.
 
 ### AI가 한 것
 
