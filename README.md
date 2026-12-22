@@ -2,8 +2,10 @@
 
 원티드 AI 네이티브 커리어 캠프 3차 프로젝트입니다. 새 서비스가 아니라 김재민(AI 엔지니어 · 백엔드 개발자)의 포트폴리오 사이트 1개와 제출 문서를 만들었습니다. 1차·2차 프로젝트로 만든 여행 정산 서비스 Travill을 케이스 2개로 정리했습니다.
 
-- 배포 주소: `[Vercel 배포 후 기입]`
-- 기술: Next.js(App Router), TypeScript, Tailwind CSS, Vercel 배포 예정
+- GitHub Public 레포: https://github.com/KJM0424/jaemin-portfolio
+- 배포 주소: `[Vercel 배포 주소 기입]`
+- 디자인 확정: 시안 3 딥 슬레이트(`#FAFAFA` / `#171717` / `#1E3A5F`), 760px 단일 컬럼 문서형, Pretendard 로컬 로드
+- 기술: Next.js(App Router), TypeScript, Tailwind CSS, Vercel 배포
 
 ## 1. 문서 링크
 
@@ -14,10 +16,14 @@
 | [`content/cases/travill-v1.md`](content/cases/travill-v1.md) | 케이스 1. Travill 1차: 처음 사용자 문제와 MVP 범위 판단 |
 | [`content/cases/travill-v2.md`](content/cases/travill-v2.md) | 케이스 2. Travill 2차: 1차의 한계와 다시 설계한 결과 |
 | [`docs/역량매트릭스_김재민.md`](docs/역량매트릭스_김재민.md) | 타겟 공고 5개 기준 역량 매트릭스와 최종 프로젝트 후보 3안 |
+| [`docs/최종기획_김재민.md`](docs/최종기획_김재민.md) | 최종 프로젝트 기획 1장. 주제 미정이라 빈칸 양식으로 유지 |
 | [`docs/위임로그/김재민.md`](docs/위임로그/김재민.md) | 위임 로그 6칸(목표, 프롬프트, 결과, 검증, 수정, 배운 점) |
+| [`docs/영상대본.md`](docs/영상대본.md) | 시연 영상 대본(첫 화면, 케이스, 휴대폰 화면) |
+| [`docs/presentation/김재민_포트폴리오_발표.pdf`](docs/presentation/김재민_포트폴리오_발표.pdf) | 7분 발표 자료 PDF |
 | [`docs/ai-log.md`](docs/ai-log.md) | 위임할 때마다 남긴 원본 기록 |
 | [`prompts/`](prompts/) | 오케스트레이터 원본 프롬프트와 작업자별 위임 프롬프트 |
 | [`CLAUDE.md`](CLAUDE.md) | 모든 작업자가 먼저 읽는 공통 규칙 |
+| [`submit/`](submit/) | Google Drive 업로드용 사본 |
 
 ## 2. 만든 방법
 
@@ -25,7 +31,7 @@
 
 | 구성 | 하는 일 |
 |---|---|
-| 오케스트레이터 | 계획 → 작업 분해 → 병렬 위임 → 결과 직접 검증 → 병합. 위임할 때마다 `docs/ai-log.md`와 `prompts/`에 기록 |
+| 오케스트레이터 | 계획, 작업 분해, 병렬 위임, 결과 직접 검증, 병합. 위임할 때마다 `docs/ai-log.md`와 `prompts/`에 기록 |
 | Claude Code 작업자 (`claude-opus-5-5`) | 지시문에서 받은 소유 파일만 만들고 고침. 동시에 3명 이하로 돌림 |
 | 결정 게이트 | 한 줄 소개, 대표 역량, 색과 글꼴, 케이스 숫자, 최종 프로젝트 주제, 계정이 필요한 단계는 제안만 하고 멈춤. 사람이 고른 뒤 진행 |
 
@@ -54,29 +60,40 @@ npm run build        # 배포용 빌드
 | `brand.md`, `DESIGN.md` | 브랜드·디자인의 유일한 기준 |
 | `docs/context/공고/` | 타겟 공고 본문 |
 | `docs/context/자소서코치/` | 경험카드·지원정보 자리(이번 프로젝트에서는 비어 있음) |
-| `docs/` | 역량 매트릭스, `위임로그/김재민.md`, `ai-log.md`. 최종 기획·발표 자료·영상 대본이 들어갈 자리 |
+| `docs/역량매트릭스_김재민.md` | 역량 매트릭스와 최종 프로젝트 후보 3안 |
+| `docs/최종기획_김재민.md` | 최종 프로젝트 기획 1장(주제 미정, 빈칸 양식) |
+| `docs/위임로그/김재민.md` | 위임 로그 6칸 |
+| `docs/영상대본.md` | 시연 영상 대본 |
+| `docs/presentation/` | 7분 발표 자료(HTML 원본과 PDF) |
+| `docs/screenshots/` | 1440px·390px·404 검증 캡처와 3색 시안 캡처 |
+| `docs/ai-log.md` | 위임 원본 기록(오케스트레이터만 갱신) |
 | `prompts/` | `00_오케스트레이터.md`와 작업자별 위임 프롬프트 |
-| `submit/` | 드라이브 업로드용 사본(정리 예정) |
+| `submit/` | Google Drive 업로드용 사본. 역량매트릭스·최종기획 파일명에는 "발표"를 넣지 않음 |
 
 ## 5. AI 사용 지도
 
-"만든 도구"의 작업자는 모두 Claude Code(`claude-opus-5-5`)입니다. 작업 ID는 [`docs/ai-log.md`](docs/ai-log.md)의 위임 기록과 같습니다.
+"만든 도구"의 작업자는 모두 Claude Code(`claude-opus-5-5`)입니다. 작업 ID는 [`docs/ai-log.md`](docs/ai-log.md)의 위임 기록과 같습니다. Wave 6(`T6-` 작업)은 작업자 보고 뒤 오케스트레이터 검증을 기다리는 상태입니다.
 
 | 부분 | 만든 도구 | 쓴 프롬프트·스킬 | 사람이 결정한 것 |
 |---|---|---|---|
-| 공통 규칙 (`CLAUDE.md`) | `T0-1` Claude Code 작업자 초안, 오케스트레이터 전문 대조 | [`01_claude_md.md`](prompts/01_claude_md.md) | 지켜야 할 규칙 5개와 케이스 6단계 형식(기획 원본에 직접 적음) |
-| 사이트 뼈대 · 디자인 적용 (`src/`) | `T0-2` 뼈대: Claude Code 작업자. `T2-1` 확정 디자인 적용: 진행 중 | [`02_site_skeleton.md`](prompts/02_site_skeleton.md), [`08_apply_brand_design_site.md`](prompts/08_apply_brand_design_site.md) | Next.js · Vercel 사용, 첫 화면 구성(이름, 직군, 한 줄 소개, 대표 역량 3개), 테크 기업 블로그 계열의 깔끔한 디자인 방향 |
-| 브랜드 · 디자인 기준 (`brand.md`, `DESIGN.md`) | `T1-1` Claude Code 작업자 초안(한 줄 소개 2안, 팔레트 2안 제안) | [`03_brand_design.md`](prompts/03_brand_design.md) | 한 줄 소개 A안, 대표 역량 3개, 팔레트 A안(`#FAFAF9` / `#18181B` / `#0F766E`), 글꼴 Pretendard 로컬 로드 |
-| 케이스 2 (`content/cases/travill-v2.md`) | `T2-2` Claude Code 작업자 원고, 오케스트레이터 출처 26건 대조 | [`04_case_travill_v2.md`](prompts/04_case_travill_v2.md) | 1차와 2차를 버전별 케이스로 나누기, 케이스에 넣을 숫자 유지 |
-| 케이스 1 (`content/cases/travill-v1.md`) | `T2-3` Claude Code 작업자 원고, 오케스트레이터 출처 24건 대조 | [`05_case_travill_v1.md`](prompts/05_case_travill_v1.md) | 케이스 숫자 유지, 1차 발표 자료 PDF 링크 제외 |
-| 역량 매트릭스 (`docs/역량매트릭스_김재민.md`) | `T3-1` Claude Code 작업자 작성. 공고 목록은 오케스트레이터가 공개 Notion 트래커에서 정리 | [`06_competency_matrix.md`](prompts/06_competency_matrix.md) | 공고 출처로 본인 Notion 지원 현황 트래커 지정, 최종 프로젝트 후보 중 선택(대기 중) |
-| AI 사용 시각 제거 규칙 (`T0-fix`) | `T0-fix` Claude Code 작업자 수정, 오케스트레이터 `git diff` 대조 | [`07_remove_ai_times.md`](prompts/07_remove_ai_times.md) | 실제 AI 사용 시각·작업 시간을 모든 문서에서 빼고 앞으로도 넣지 않기 |
-| README · 위임 로그 | `T4-1` Claude Code 작업자 작성. 오케스트레이터 검증 진행 중 | [`09_readme_delegation_log.md`](prompts/09_readme_delegation_log.md) | AI 사용 지도 4열과 위임 로그 6칸 형식(기획 원본에 직접 적음) |
-| 시연 영상 대본 | `T4-3` Claude Code 작업자. 진행 중 | [`10_demo_script.md`](prompts/10_demo_script.md) | 첫 화면 → 케이스 → 휴대폰 화면 흐름, 녹화는 본인이 직접 |
-| 최종 프로젝트 기획 | 대기 중 | 아직 없음(주제 확정 후 작성) | 주제 선택과 진행 모두 본인. 사용자 아이디어 대기 중 |
+| 공통 규칙 (`CLAUDE.md`) | `T0-1` 완료. Claude Code 작업자 초안, 오케스트레이터 전문 대조 | [`01_claude_md.md`](prompts/01_claude_md.md) | 지켜야 할 규칙 5개와 케이스 6단계 형식(기획 원본에 직접 적음) |
+| AI 사용 시각 제거 규칙 | `T0-fix` 완료. Claude Code 작업자 수정, 오케스트레이터 `git diff` 대조 | [`07_remove_ai_times.md`](prompts/07_remove_ai_times.md) | 실제 AI 사용 시각·작업 시간을 모든 문서에서 빼고 앞으로도 넣지 않기 |
+| 사이트 뼈대 (`src/`) | `T0-2` 완료. Claude Code 작업자 구축, 오케스트레이터 빌드 직접 실행 | [`02_site_skeleton.md`](prompts/02_site_skeleton.md) | Next.js · Vercel 사용, 첫 화면 구성(이름, 직군, 소개, 대표 역량 3개) |
+| 브랜드 · 디자인 기준 (`brand.md`, `DESIGN.md`) | `T1-1` 완료. Claude Code 작업자 초안(한 줄 소개 2안, 팔레트 2안 제안) | [`03_brand_design.md`](prompts/03_brand_design.md) | 한 줄 소개 A안, 대표 역량 3개, 글꼴 Pretendard 로컬 로드 |
+| 확정 디자인 사이트 반영 (`src/`) | `T2-1` 완료. Claude Code 작업자 적용, 작업자가 1440px 캡처에서 표 가림 CSS 결함 발견·수정 | [`08_apply_brand_design_site.md`](prompts/08_apply_brand_design_site.md) | 결정 게이트 확정 값(한 줄 소개 A안, 대표 역량 3개, 글꼴, 케이스 숫자)을 사이트에 반영하기 |
+| 단일 컬럼 개편 · 3색 시안 (`brand.md`, `DESIGN.md`, `src/`) | `T5-redesign` 완료. Claude Code 작업자 개편과 3색 시안 실렌더 캡처 | [`11_redesign_deslop.md`](prompts/11_redesign_deslop.md) | Vercel 1차 배포 화면을 보고 AI가 만든 티를 걷어내도록 지시, 3색 시안 비교 뒤 시안 3 딥 슬레이트(`#FAFAFA` / `#171717` / `#1E3A5F`) 확정 |
+| 시안 3 적용 · 마감 정리 | `T6-theme3-polish` Wave 6, 검증 대기 | [`13_apply_theme3_and_polish.md`](prompts/13_apply_theme3_and_polish.md) | 시안 3 딥 슬레이트 확정 |
+| 케이스 2 (`content/cases/travill-v2.md`) | `T2-2` 완료. Claude Code 작업자 원고, 오케스트레이터 출처 26건 대조 | [`04_case_travill_v2.md`](prompts/04_case_travill_v2.md) | 1차와 2차를 버전별 케이스로 나누기, 케이스에 넣을 숫자 유지 |
+| 케이스 1 (`content/cases/travill-v1.md`) | `T2-3` 완료. Claude Code 작업자 원고, 오케스트레이터 출처 24건 대조 | [`05_case_travill_v1.md`](prompts/05_case_travill_v1.md) | 케이스 숫자 유지, 1차 발표 자료 PDF 링크 제외 |
+| 역량 매트릭스 (`docs/역량매트릭스_김재민.md`) | `T3-1` 완료. Claude Code 작업자 작성. 공고 목록은 오케스트레이터가 공개 Notion 트래커에서 정리 | [`06_competency_matrix.md`](prompts/06_competency_matrix.md) | 공고 출처로 본인 Notion 지원 현황 트래커 지정 |
+| 이력서 기준 문서 동기화 | `T5-resume-sync` 완료. Claude Code 작업자가 매트릭스 보조 근거와 영상 대본을 맞춤 | [`12_resume_sync_docs.md`](prompts/12_resume_sync_docs.md) | 최신 피드백 반영 이력서를 기준 자료로 지정 |
+| README · 위임 로그 | `T4-1` 완료. `T6-docs-final` 갱신은 Wave 6, 검증 대기 | [`09_readme_delegation_log.md`](prompts/09_readme_delegation_log.md), [`14_final_plan_readme_log.md`](prompts/14_final_plan_readme_log.md) | AI 사용 지도 4열과 위임 로그 6칸 형식(기획 원본에 직접 적음) |
+| 시연 영상 대본 (`docs/영상대본.md`) | `T4-3` 완료. Claude Code 작업자 작성 | [`10_demo_script.md`](prompts/10_demo_script.md) | 첫 화면, 케이스, 휴대폰 화면 순서. 녹화는 본인이 직접 |
+| 발표 자료 PDF (`docs/presentation/`) | `T6-presentation-pdf` Wave 6, 검증 대기 | [`15_presentation_pdf.md`](prompts/15_presentation_pdf.md) | 7분 구성(기획 원본에 직접 적음), 시안 3 딥 슬레이트 |
+| 최종 프로젝트 기획 (`docs/최종기획_김재민.md`) | `T6-docs-final` 빈칸 양식 작성, Wave 6 검증 대기. 내용은 주제 미정(빈칸 양식으로 유지) | [`14_final_plan_readme_log.md`](prompts/14_final_plan_readme_log.md) | 주제를 정하지 않고 빈칸으로 두기. 주제 선택과 진행 모두 본인 |
 
 - [`docs/ai-log.md`](docs/ai-log.md)에는 작업마다 준 프롬프트 파일을 기록했습니다. 작업자별 스킬 사용은 기록하지 않아서 표에 적지 않았습니다.
-- 진행 중인 작업(`T2-1`, `T4-1`, `T4-3`)은 검증이 끝나면 결과를 `docs/ai-log.md`와 위임 로그에 옮깁니다.
+- Wave 6 작업(`T6-theme3-polish`, `T6-docs-final`, `T6-presentation-pdf`)은 검증이 끝나면 결과를 `docs/ai-log.md`와 위임 로그에 옮깁니다.
 
 ## 6. 검증과 공개 보안 원칙
 
@@ -96,4 +113,4 @@ grep -rnEi "sk-|api[_-]?key|secret|token|01[0-9]-?[0-9]{3,4}-?[0-9]{4}" \
   --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next .
 ```
 
-- 원격 푸시, Vercel 배포, 레포 공개 전환은 계정이 필요한 단계라서 사람이 직접 실행합니다.
+- 원격 푸시, Vercel 배포는 계정이 필요한 단계라서 사람이 직접 실행합니다.

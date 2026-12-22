@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>김재민 포트폴리오 발표</title>
+<style>
+@font-face {
+  font-family: "Pretendard";
+  src: url("../../src/app/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@page { size: 1280px 720px; margin: 0; }
+:root {
+  --bg: #FAFAFA;
+  --ink: #171717;
+  --accent: #1E3A5F;
+  --surface: color-mix(in srgb, var(--ink) 3%, var(--bg));
+  --muted: color-mix(in srgb, var(--ink) 62%, var(--bg));
+  --border: color-mix(in srgb, var(--ink) 12%, var(--bg));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1.6;
+  word-break: keep-all;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+code { font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.875em; background: var(--surface); padding: 0 4px; border-radius: 4px; }
+
+.slide {
+  width: 1280px;
+  height: 720px;
+  padding: 48px 64px 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  background: var(--bg);
+}
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.head { flex: none; }
+.sec { font-size: 21px; line-height: 1.5; color: var(--muted); }
+h1 { font-size: 42px; line-height: 1.3; font-weight: 700; letter-spacing: -0.025em; margin-top: 4px; }
+h2 { font-size: 30px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 26px; line-height: 1.5; font-weight: 600; }
+.body { flex: 1; min-height: 0; overflow: hidden; margin-top: 32px; }
+.foot {
+  flex: none;
+  height: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  font-size: 18px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+p + p { margin-top: 16px; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.small { font-size: 21px; line-height: 1.5; }
+.nums { font-variant-numeric: tabular-nums; }
+.label { font-size: 21px; font-weight: 600; line-height: 1.5; margin-bottom: 8px; }
+
+/* 가로선 표 */
+table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--muted); border-bottom: 1px solid var(--muted); font-size: 21px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--muted); padding: 8px 24px 8px 0; white-space: nowrap; }
+td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); padding: 8px 24px 8px 0; }
+tr:last-child td { border-bottom: none; }
+th:last-child, td:last-child { padding-right: 0; }
+table.dense { font-size: 18px; }
+table.dense th, table.dense td { padding-top: 8px; padding-bottom: 8px; }
+td.mark { white-space: nowrap; }
+
+/* 행 목록 */
+.rows > div { display: grid; grid-template-columns: 240px 1fr; column-gap: 24px; padding: 12px 0; border-top: 1px solid var(--border); }
+.rows > div:first-child { border-top: none; }
+.rows.blanks > div { border-top: none; padding: 8px 0; }
+.rows dt { font-weight: 600; }
+
+.cols { display: grid; column-gap: 48px; }
+ul.plain { list-style: none; }
+ul.plain li { padding: 4px 0 4px 20px; position: relative; }
+ul.plain li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 1px; background: var(--ink); }
+
+/* 구조도 */
+.diagram { display: grid; grid-template-columns: 1fr 80px 1fr 80px 1fr; align-items: stretch; }
+.node { border: 1px solid var(--muted); padding: 12px 16px; background: var(--bg); }
+.node .nm { font-size: 21px; font-weight: 600; line-height: 1.4; }
+.node .ds { font-size: 18px; line-height: 1.45; color: var(--muted); }
+.node.key { border-color: var(--accent); }
+.node.key .nm { color: var(--accent); }
+.link-h { position: relative; display: flex; align-items: center; justify-content: center; }
+.link-h::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--muted); }
+.link-h span { position: relative; background: var(--bg); padding: 0 4px; font-size: 18px; color: var(--muted); line-height: 1; }
+.link-v { height: 24px; width: 1px; background: var(--muted); margin-left: 50%; }
+
+/* 가로 막대 비교 */
+.bars { display: grid; grid-template-columns: 112px 1fr; row-gap: 12px; column-gap: 16px; align-items: center; font-size: 21px; font-variant-numeric: tabular-nums; }
+.bar { height: 24px; }
+.bar.before { background: var(--muted); }
+.bar.after { background: var(--accent); }
+.barwrap { display: flex; align-items: center; gap: 12px; }
+.axis { grid-column: 2; border-top: 1px solid var(--ink); height: 0; }
+
+.sym { filter: grayscale(1) brightness(0.35); }
+.blank { display: inline-block; min-width: 420px; border-bottom: 1px solid var(--muted); color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 1쪽 표지 -->
+<section class="slide" data-section="표지">
+  <div class="head">
+    <p class="sec">원티드 AI 네이티브 커리어 캠프 3차 포트폴리오</p>
+    <h1>김재민</h1>
+    <p class="muted">AI 엔지니어, 백엔드 개발자</p>
+  </div>
+  <div class="body">
+    <div class="cols" style="grid-template-columns: 640px 1fr;">
+      <div>
+        <p class="label">발표 순서 (7분)</p>
+        <table class="nums">
+          <thead><tr><th>순서</th><th>내용</th><th>시간</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>나는 누구인가</td><td>1분</td></tr>
+            <tr><td>2</td><td>Travill 2차</td><td>2분 30초</td></tr>
+            <tr><td>3</td><td>사이트를 어떻게 만들었나</td><td>1분</td></tr>
+            <tr><td>4</td><td>받은 질문과 답변</td><td>1분</td></tr>
+            <tr><td>5</td><td>다음 3주</td><td>1분 30초</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="align-self: end;">
+        <p class="label">연락</p>
+        <p class="small">jaemin886@gmail.com</p>
+        <p class="small" style="margin-top: 4px;">github.com/KJM0424</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>표지</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2쪽 나는 누구인가 -->
+<section class="slide" data-section="나는 누구인가">
+  <div class="head">
+    <p class="sec">나는 누구인가, 1분</p>
+    <h1>결과를 직접 재서 확인한 뒤에 일을 끝냅니다</h1>
+  </div>
+  <div class="body">
+    <p>AI가 코드를 빠르게 써 주는 지금, 개발자의 일은 무엇을 만들고 어떻게 확인할지 정하는 데 있다고 생각합니다. 결과가 그럴듯해 보여도 직접 테스트하고 다시 측정해 근거를 확인한 뒤에야 일을 끝냅니다.</p>
+    <p class="small" style="margin-top: 24px;"><span style="font-weight: 600;">나를 설명하는 단어</span><span class="muted" style="margin-left: 24px;">측정, 직접 확인, 배포</span></p>
+    <table style="margin-top: 24px;">
+      <thead><tr><th>대표 역량</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td style="white-space: nowrap;">AI 결과 평가</td><td>영수증 13장 정답표로 지시문 v1, v2를 비교해 핵심 3필드를 76.9%에서 92.3%로 올렸고, 2차 배포 인식기로 다시 쟀다</td></tr>
+        <tr><td style="white-space: nowrap;">백엔드와 실배포 확인</td><td>화면과 DB 사이에 FastAPI 서버를 두고, 배포 서버에서 첫 인식 지연을 14.7초에서 5.8초로 줄였다</td></tr>
+        <tr><td style="white-space: nowrap;">검증 중심 개발</td><td>자동 테스트를 통과한 뒤에도 실제 브라우저와 아이폰 송금 화면에서 다시 확인해 오류를 고쳤다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>나는 누구인가</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3쪽 Travill 2차 문제 -->
+<section class="slide" data-section="Travill 2차">
+  <div class="head">
+    <p class="sec">Travill 2차 (1/4): 문제, 2분 30초</p>
+    <h1>1차에서 드러난 한계 4가지가 2차의 문제가 됐습니다</h1>
+  </div>
+  <div class="body">
+    <p>1차는 영수증 인식과 정산 계산까지 풀었지만 총무 혼자 쓰는 도구였습니다.</p>
+    <table style="margin-top: 24px;">
+      <thead><tr><th>1차에서 드러난 한계</th><th>2차가 풀 문제</th></tr></thead>
+      <tbody>
+        <tr><td>서버 저장소가 없어 새로고침하면 정산이 사라짐</td><td>정산을 서버에 저장해 언제 열어도 같은 상태를 보여 줌</td></tr>
+        <tr><td>친구는 총무가 복사해 준 결과 메시지만 받음</td><td>친구가 같은 정산을 직접 열고 빠진 결제를 표시함</td></tr>
+        <tr><td>받을 계좌가 총무 것 하나뿐</td><td>총무가 아닌 사람이 돈을 받을 때도 계좌를 둠</td></tr>
+        <tr><td>송금은 메시지와 계좌 복사로 끝나고 확인은 총무 몫</td><td>송금 시작부터 완료 표시까지 한 화면 흐름으로 이음</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top: 24px;"><span style="font-weight: 600;">2차 목표</span><span style="margin-left: 24px;">여행을 다녀온 3~6명이 링크 하나로 함께 보는 정산방</span></p>
+  </div>
+  <div class="foot"><span>Travill 2차</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4쪽 Travill 2차 역할과 판단 -->
+<section class="slide" data-section="Travill 2차">
+  <div class="head">
+    <p class="sec">Travill 2차 (2/4): 내 역할과 판단</p>
+    <h1>화면과 DB 사이에 서버를 두고 권한을 한곳에서 검사했습니다</h1>
+  </div>
+  <div class="body" style="margin-top: 24px;">
+    <div class="diagram">
+      <div class="node"><p class="nm">Next.js 화면</p><p class="ds">Vercel. 서버 API만 부르고 DB를 직접 부르지 않음</p></div>
+      <div class="link-h"><span>HTTPS</span></div>
+      <div class="node key"><p class="nm">FastAPI 서버</p><p class="ds">Render. 권한 검사, 정산, 인식, 로그인</p></div>
+      <div class="link-h"></div>
+      <div class="node"><p class="nm">Supabase Postgres</p><p class="ds">서버 전용 키로만 접근</p></div>
+    </div>
+    <div class="diagram">
+      <div></div><div></div>
+      <div><div class="link-v" style="height: 16px;"></div><div class="node" style="padding: 8px 16px;"><p class="nm">Claude API <span class="ds" style="font-weight: 400; margin-left: 8px;">영수증 인식</span></p></div></div>
+      <div></div><div></div>
+    </div>
+    <div class="cols" style="grid-template-columns: 1fr 1fr; margin-top: 20px;">
+      <div>
+        <p class="label">핵심 판단 (조건은 내가 걸고 AI 설계안을 검토해 채택)</p>
+        <ul class="plain small">
+          <li>테이블 9개에 RLS(데이터베이스 행 단위 접근 제어)를 켜고 허용 정책을 두지 않아, 익명 키로는 읽기와 쓰기가 모두 막힘</li>
+          <li>여행 링크 토큰은 DB에 SHA-256 해시만 저장하고, 서버로 가지 않는 주소 뒷부분 <code>#k=</code>에 실음</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">뺀 기능 5개</p>
+        <table class="dense">
+          <tbody>
+            <tr><td style="white-space: nowrap;">회비형 정산</td><td>선결제형 하나를 끝까지 만든다</td></tr>
+            <tr><td style="white-space: nowrap;">지도, 여행 돌아보기</td><td>정산 흐름과 관계가 없다</td></tr>
+            <tr><td style="white-space: nowrap;">화면의 예시 여행</td><td>내가 지우라고 정했다</td></tr>
+            <tr><td style="white-space: nowrap;">카카오 로그인</td><td>개발자 앱 등록이 필요해 다음 단계로</td></tr>
+            <tr><td style="white-space: nowrap;"><code>toss.me</code> 송금 링크</td><td>2024년 8월 1일에 종료된 서비스</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Travill 2차</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5쪽 Travill 2차 과정 -->
+<section class="slide" data-section="Travill 2차">
+  <div class="head">
+    <p class="sec">Travill 2차 (3/4): 과정, AI가 한 것과 내가 잡은 것</p>
+    <h1>테스트를 통과한 뒤 실제 환경에서 오류 5건이 나왔습니다</h1>
+  </div>
+  <div class="body">
+    <div class="cols" style="grid-template-columns: 380px 1fr;">
+      <div>
+        <p class="label">AI가 한 것</p>
+        <ul class="plain small">
+          <li>메인 세션: 구조 3안 비교, 설계 문서와 API 계약, 결과 합치기</li>
+          <li>작업자 5개 병렬 구현: API, 인식, 화면, 문서, 검토</li>
+          <li>자동 테스트 작성</li>
+        </ul>
+        <p class="label" style="margin-top: 16px;">내가 결정한 것</p>
+        <ul class="plain small">
+          <li>Streamlit 미사용, 실제 배포, 백엔드 분리 조건</li>
+          <li>사람별 받을 계좌로 다시 설계</li>
+          <li>SQL 6개 직접 실행, Render와 Vercel 설정</li>
+        </ul>
+      </div>
+      <div>
+        <table class="dense">
+          <thead><tr><th>실제 환경에서 나온 오류</th><th>찾은 쪽</th><th>고친 것</th></tr></thead>
+          <tbody>
+            <tr><td>브라우저 CORS preflight(본 요청 전 허용 확인)에서 로그인 요청이 모두 막힘</td><td>녹화하던 AI 작업자</td><td>허용 헤더 추가, 회귀 테스트</td></tr>
+            <tr><td>로그인한 채 여행을 만들면 500. 테스트는 가짜 PostgREST로만 통과</td><td>메인 세션, 배포 서버</td><td>넣는 행의 열 구성을 맞춤</td></tr>
+            <tr><td>아이폰에서 송금 버튼이 앱 첫 화면만 엶</td><td>내가 폰에서 눌러 봄</td><td>송금 딥링크로 바꾸고 아이폰 확인</td></tr>
+            <tr><td>AI가 넣은 <code>toss.me</code> 주소가 이미 종료된 서비스</td><td>내가 종료 사실 확인</td><td>화면과 서버에서 제거</td></tr>
+            <tr><td>처음 보는 사람 관점의 사용 검토 24건</td><td>검토 작업자(AI)</td><td>24건 중 22건 수정</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Travill 2차</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6쪽 Travill 2차 결과 -->
+<section class="slide" data-section="Travill 2차">
+  <div class="head">
+    <p class="sec">Travill 2차 (4/4): 결과와 배운 점</p>
+    <h1>배포 인식기로 평가셋 전체를 다시 쟀습니다</h1>
+  </div>
+  <div class="body" style="margin-top: 24px;">
+    <div class="cols" style="grid-template-columns: 1fr 1fr;">
+      <div>
+        <p class="label">영수증 인식 평가 (핵심 3필드 모두 정답인 비율)</p>
+        <table class="dense">
+          <thead><tr><th>평가셋</th><th>지시문 v1</th><th>지시문 v2</th></tr></thead>
+          <tbody>
+            <tr><td>생성 영수증 13장</td><td>84.6% (11/13)</td><td>92.3% (12/13)</td></tr>
+            <tr><td>사진 영수증 5장</td><td>100% (5/5)</td><td>100% (5/5)</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="font-size: 18px; line-height: 1.45; margin-top: 8px;">인식기 <code>claude-haiku-5-5</code>. 92.3%는 1차와 같고, 달라진 것은 배포 인식기로 전체를 잰 점</p>
+      </div>
+      <div>
+        <p class="label">서버가 뜬 뒤 첫 인식 지연</p>
+        <div class="bars">
+          <span class="muted">고치기 전</span>
+          <div class="barwrap"><div class="bar before" style="width: 400px;"></div><span>14.7초</span></div>
+          <span class="accent" style="font-weight: 600;">고친 뒤</span>
+          <div class="barwrap"><div class="bar after" style="width: 158px;"></div><span>5.8초</span></div>
+          <div class="axis" style="width: 400px;"></div>
+        </div>
+        <p class="muted" style="font-size: 18px; line-height: 1.45; margin-top: 8px;">60.5% 단축. 라이브러리를 첫 요청이 아니라 서버가 뜰 때 미리 불러옴</p>
+      </div>
+    </div>
+    <div class="cols" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 16px; font-size: 21px; line-height: 1.5;">
+      <div>
+        <p class="label">테스트와 오류 처리</p>
+        <p>백엔드 pytest 348개, 화면 vitest 67개 통과(AI 작성). 오류 코드 34개를 한 형식으로 돌려줌</p>
+      </div>
+      <div>
+        <p class="label">배운 점</p>
+        <p>테스트를 통과한 기능이 DB, 브라우저, 송금 앱이라는 외부 경계에서 세 번 깨졌다. 외부와 닿는 기능은 실제 환경에서 돌려 봐야 끝난 것으로 본다</p>
+      </div>
+      <div>
+        <p class="label">남은 한계</p>
+        <p>13장에서는 한 장이 7.7%p이고 v2는 이 13장을 보고 고쳤다. 송금 앱 열기는 아이폰에서만 확인했다</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Travill 2차</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7쪽 사이트 제작 과정 -->
+<section class="slide" data-section="사이트 제작 과정">
+  <div class="head">
+    <p class="sec">사이트를 어떻게 만들었나, 1분</p>
+    <h1>작업을 나눠 맡기고, 결과는 화면과 원본으로 대조했습니다</h1>
+  </div>
+  <div class="body" style="margin-top: 24px;">
+    <div class="diagram">
+      <div class="node key"><p class="nm">나</p><p class="ds">소개 문장, 대표 역량, 색 시안을 고름</p></div>
+      <div class="link-h"></div>
+      <div class="node"><p class="nm">오케스트레이터</p><p class="ds">작업 지시문, 결과 대조, 작업 기록</p></div>
+      <div class="link-h"></div>
+      <div class="node"><p class="nm">Claude Code 작업자</p><p class="ds">작업마다 맡은 파일만 고침, 병렬 진행</p></div>
+    </div>
+    <p class="small" style="margin-top: 12px;"><span style="font-weight: 600;">모든 작업자가 먼저 읽는 기준</span><span class="muted" style="margin-left: 16px;"><code>CLAUDE.md</code> 규칙과 파일 소유권, <code>brand.md</code> 말투, <code>DESIGN.md</code> 색과 글자 크기</span></p>
+    <table class="dense" style="margin-top: 24px;">
+      <thead><tr><th>검수에서 잡은 것</th><th>찾은 방법</th><th>고친 것</th></tr></thead>
+      <tbody>
+        <tr><td>사이트 첫 배포 화면에 AI가 만든 티가 남(둥근 카드, 큰 숫자, 장식 번호)</td><td>배포 화면을 보고 내가 개편 지시</td><td>한 단 문서형으로 개편, 3색 시안을 실제로 렌더링해 비교한 뒤 시안 3 확정</td></tr>
+        <tr><td>1440px 화면에서 2차 케이스 표의 2열이 가려짐</td><td>1440px 스크린샷 실측</td><td>표 칸 줄바꿈 허용, 최소 폭 8rem</td></tr>
+        <tr><td>원격 저장소에서 삭제된 파일로 가는 링크</td><td>원격 main과 링크 대조</td><td>깨지기 전에 살아 있는 파일 링크로 교체</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>사이트 제작 과정</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8쪽 받은 질문과 답변 -->
+<section class="slide" data-section="받은 질문과 답변">
+  <div class="head">
+    <p class="sec">받은 질문과 답변, 1분</p>
+    <h1>받은 피드백을 문서 구성에 반영했습니다</h1>
+  </div>
+  <div class="body">
+    <table>
+      <thead><tr><th>받은 피드백, 질문</th><th>반영한 것</th></tr></thead>
+      <tbody>
+        <tr><td style="width: 46%;">12/14 현직 백엔드 멘토링: 평가(Evaluation)는 AI 쪽이 반기는 말이니, 만든 결과를 어떻게 평가했는지 넣으라</td><td>케이스와 발표를 정답표 정확도와 배포 서버 지연 실측 중심으로 다시 정리</td></tr>
+        <tr><td>12/14 멘토링: 내용을 모르는 사람도 읽기 편하게 쓰라</td><td>처음 나오는 개발 용어에 괄호 풀이, 한 문장에 사실 하나</td></tr>
+        <tr><td>AI가 쓴 코드에서 본인 몫은 무엇인가</td><td>역량 매트릭스에 <span class="nums"><span class="sym">⭕</span> 0개</span>로 솔직하게 표기. 설계, 평가, 실제 환경 확인을 나눠 적고, 최종 3주는 핵심 모듈을 직접 작성</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>받은 질문과 답변</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9쪽 다음 3주 역량 매트릭스 -->
+<section class="slide" data-section="다음 3주">
+  <div class="head">
+    <p class="sec">다음 3주 (1/2): 역량 매트릭스, 1분 30초</p>
+    <h1>타겟 공고 5개 기준으로 빈칸을 솔직하게 표시했습니다</h1>
+  </div>
+  <div class="body" style="margin-top: 24px;">
+    <p class="small muted">애자일소다 AI Agent Engineer, 채널톡 Applied AI Engineer, 오픈서베이 백엔드 엔지니어(신입), 위시스트 백엔드 개발자, 테이텀 AI Research Engineer</p>
+    <table style="margin-top: 16px;">
+      <thead><tr><th>번호</th><th>공고에서 반복된 요구</th><th>판정</th><th>비어 있는 부분</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>LLM 에이전트, 도구 호출, 가드레일</td><td class="mark">△</td><td>LangGraph 라우팅과 도구 호출, 가드레일 차단율 측정</td></tr>
+        <tr><td>2</td><td>RAG, Vector DB 파이프라인</td><td class="mark"><span class="sym">❌</span> <span class="muted" style="font-size: 18px;">캠프 이전 포함 시 △</span></td><td>청킹, 임베딩, 벡터 검색 전체</td></tr>
+        <tr><td>3</td><td>AI 응답 자동 평가, 테스트셋 운영</td><td class="mark">△</td><td>생성형 답변 자동 채점, 평가셋 확장과 반복 운영</td></tr>
+        <tr><td>4</td><td>백엔드 API, DB, 작업 큐, 컨테이너 배포</td><td class="mark">△</td><td>작업 큐, Docker 배포, 본인이 쓴 서버 코드</td></tr>
+        <tr><td>5</td><td>LLM 파인튜닝, AI 레드팀, 보안</td><td class="mark"><span class="sym">❌</span></td><td>파인튜닝, 프롬프트 인젝션 시험</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top: 24px;"><span class="nums" style="font-weight: 600;"><span class="sym">⭕</span> 0개, △ 3개, <span class="sym">❌</span> 2개.</span> 캠프 결과물 코드를 모두 AI가 써서 <span class="sym">⭕</span>가 없습니다. <span class="sym">❌</span>는 감점이 아니라 다음에 채울 칸입니다.</p>
+  </div>
+  <div class="foot"><span>다음 3주</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10쪽 다음 3주 최종 프로젝트 틀 -->
+<section class="slide" data-section="다음 3주">
+  <div class="head">
+    <p class="sec">다음 3주 (2/2): 최종 프로젝트 3주 틀</p>
+    <h1>[주제 미정 — 확정 후 기입]</h1>
+  </div>
+  <div class="body" style="margin-top: 24px;">
+    <div class="cols" style="grid-template-columns: 1fr 1fr;">
+      <div class="small">
+        <div class="rows blanks">
+          <div style="grid-template-columns: 112px 1fr;"><dt>주제</dt><dd><span class="blank" style="min-width: 0; width: 100%;">&nbsp;</span></dd></div>
+          <div style="grid-template-columns: 112px 1fr;"><dt>문제</dt><dd><span class="blank" style="min-width: 0; width: 100%;">&nbsp;</span></dd></div>
+          <div style="grid-template-columns: 112px 1fr;"><dt>대상</dt><dd><span class="blank" style="min-width: 0; width: 100%;">&nbsp;</span></dd></div>
+          <div style="grid-template-columns: 112px 1fr;"><dt>성공 지표</dt><dd><span class="blank" style="min-width: 0; width: 100%;">&nbsp;</span></dd></div>
+        </div>
+        <p class="label" style="margin-top: 16px;">채울 칸</p>
+        <p><span class="sym">❌</span> 2번 RAG, Vector DB</p>
+        <p style="margin-top: 0;"><span class="sym">❌</span> 5번 파인튜닝, 레드팀, 보안</p>
+        <p style="margin-top: 0;">△ 1번, 3번, 4번</p>
+      </div>
+      <div class="small">
+        <p class="label">3주 공통 틀 (혼자 진행)</p>
+        <table class="dense">
+          <tbody>
+            <tr><td style="white-space: nowrap;">1주차</td><td>문제와 평가 기준, 평가셋을 먼저 고정</td></tr>
+            <tr><td style="white-space: nowrap;">2주차</td><td>핵심 모듈 직접 작성, 첫 버전 측정</td></tr>
+            <tr><td style="white-space: nowrap;">3주차</td><td>고친 버전을 같은 기준으로 다시 측정, 배포, 결과 문서</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 16px;">판정 근거가 되는 모듈은 직접 쓰거나 AI 코드의 PR 리뷰 기록을 남깁니다.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top: 24px;"><span style="font-weight: 600;">연락</span><span style="margin-left: 24px;">jaemin886@gmail.com</span><span style="margin-left: 32px;">github.com/KJM0424</span></p>
+  </div>
+  <div class="foot"><span>다음 3주</span><span>10 / 10</span></div>
+</section>
+
+</body>
+</html>
