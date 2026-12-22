@@ -309,7 +309,7 @@ ul.plain li::before { content: ""; position: absolute; left: 0; top: 0.8em; widt
     <div class="cols" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 16px; font-size: 21px; line-height: 1.5;">
       <div>
         <p class="label">테스트와 오류 처리</p>
-        <p>백엔드 pytest 348개, 화면 vitest 67개 통과(AI 작성). 오류 코드 34개를 한 형식으로 돌려줌</p>
+        <p>백엔드 pytest 348개, 화면 vitest 73개 통과(AI 작성). 오류 코드 34개를 한 형식으로 돌려줌</p>
       </div>
       <div>
         <p class="label">배운 점</p>
@@ -396,36 +396,35 @@ ul.plain li::before { content: ""; position: absolute; left: 0; top: 0.8em; widt
 <!-- 10쪽 다음 3주 최종 프로젝트 틀 -->
 <section class="slide" data-section="다음 3주">
   <div class="head">
-    <p class="sec">다음 3주 (2/2): 최종 프로젝트 3주 틀</p>
-    <h1>[주제 미정 — 확정 후 기입]</h1>
+    <p class="sec">다음 3주 (2/2): 최종 프로젝트 (임시 주제, 확정 전)</p>
+    <h1>근거를 확인하고 답하는 규정 상담 에이전트를 평가셋과 함께 만들 계획입니다</h1>
   </div>
   <div class="body" style="margin-top: 24px;">
-    <div class="cols" style="grid-template-columns: 1fr 1fr;">
+    <div class="cols" style="grid-template-columns: 600px 1fr;">
       <div class="small">
         <div class="rows blanks">
-          <div style="grid-template-columns: 112px 1fr;"><dt>주제</dt><dd><span class="blank" style="min-width: 0; width: 100%;">&nbsp;</span></dd></div>
-          <div style="grid-template-columns: 112px 1fr;"><dt>문제</dt><dd><span class="blank" style="min-width: 0; width: 100%;">&nbsp;</span></dd></div>
-          <div style="grid-template-columns: 112px 1fr;"><dt>대상</dt><dd><span class="blank" style="min-width: 0; width: 100%;">&nbsp;</span></dd></div>
-          <div style="grid-template-columns: 112px 1fr;"><dt>성공 지표</dt><dd><span class="blank" style="min-width: 0; width: 100%;">&nbsp;</span></dd></div>
+          <div style="grid-template-columns: 112px 1fr;"><dt>주제</dt><dd>출처 검증형 규정 상담 에이전트와 평가 게이트 (가칭)</dd></div>
+          <div style="grid-template-columns: 112px 1fr;"><dt>문제</dt><dd>LLM이 문서에 없는 내용을 사실처럼 답하고, 고친 뒤 나아졌는지 같은 기준으로 비교할 장치가 없다</dd></div>
+          <div style="grid-template-columns: 112px 1fr;"><dt>대상</dt><dd>규정 문서에서 근거를 찾아 답해야 하는 사람(가정). 3주 안에는 평가 기록으로 검증</dd></div>
+          <div style="grid-template-columns: 112px 1fr;"><dt>성공 지표</dt><dd>평가셋 60문항, 검색 Recall@5 0.8 이상, 출처 검증 못 한 답 0건, 답 없는 질문 10개 중 거절 9개 이상 (목표)</dd></div>
         </div>
-        <p class="label" style="margin-top: 16px;">채울 칸</p>
-        <p><span class="sym">❌</span> 2번 RAG, Vector DB</p>
-        <p style="margin-top: 0;"><span class="sym">❌</span> 5번 파인튜닝, 레드팀, 보안</p>
-        <p style="margin-top: 0;">△ 1번, 3번, 4번</p>
       </div>
       <div class="small">
-        <p class="label">3주 공통 틀 (혼자 진행)</p>
+        <p class="label">3주 일정 (혼자 진행)</p>
         <table class="dense">
           <tbody>
-            <tr><td style="white-space: nowrap;">1주차</td><td>문제와 평가 기준, 평가셋을 먼저 고정</td></tr>
-            <tr><td style="white-space: nowrap;">2주차</td><td>핵심 모듈 직접 작성, 첫 버전 측정</td></tr>
-            <tr><td style="white-space: nowrap;">3주차</td><td>고친 버전을 같은 기준으로 다시 측정, 배포, 결과 문서</td></tr>
+            <tr><td style="white-space: nowrap;">1주차</td><td>문서 고정, 전처리(청킹, 임베딩, pgvector), 평가셋 60문항, 채점기 첫 버전</td></tr>
+            <tr><td style="white-space: nowrap;">2주차</td><td>LangGraph 에이전트와 도구 호출, 출처 검증기, v1 전체 측정</td></tr>
+            <tr><td style="white-space: nowrap;">3주차</td><td>v2 개선, 평가 게이트(GitHub Actions), Docker 배포, 결과 문서</td></tr>
           </tbody>
         </table>
-        <p style="margin-top: 16px;">판정 근거가 되는 모듈은 직접 쓰거나 AI 코드의 PR 리뷰 기록을 남깁니다.</p>
+        <p style="margin-top: 16px;">검증기와 채점기는 직접 쓰고, AI가 쓴 코드는 PR 리뷰 기록을 남깁니다.</p>
       </div>
     </div>
-    <p class="small" style="margin-top: 24px;"><span style="font-weight: 600;">연락</span><span style="margin-left: 24px;">jaemin886@gmail.com</span><span style="margin-left: 32px;">github.com/KJM0424</span></p>
+    <div class="rows blanks small" style="margin-top: 16px; border-top: 1px solid var(--border);">
+      <div style="grid-template-columns: 112px 1fr;"><dt>채울 칸</dt><dd><span class="sym">❌</span> 2번 RAG, Vector DB: 채움. △ 1번 에이전트·가드레일, 3번 자동 평가: 채움<br>△ 4번 일부(Docker 배포), <span class="sym">❌</span> 5번 일부(프롬프트 인젝션 20개 시험)</dd></div>
+    </div>
+    <p class="small" style="margin-top: 16px;"><span style="font-weight: 600;">연락</span><span style="margin-left: 24px;">jaemin886@gmail.com</span><span style="margin-left: 32px;">github.com/KJM0424</span></p>
   </div>
   <div class="foot"><span>다음 3주</span><span>10 / 10</span></div>
 </section>

@@ -21,7 +21,7 @@ export const projects: ProjectRow[] = [
     title: "Travill 2차",
     meta: "2026.12",
     description: "링크 하나로 함께 보는 여행 정산 (Next.js, FastAPI, Supabase)",
-    facts: "생성 13장 92.3%, 사진 5장 100%, 첫 인식 14.7초에서 5.8초로 단축, 테스트 348건과 67건",
+    facts: "생성 13장 92.3%, 사진 5장 100%, 첫 인식 14.7초에서 5.8초로 단축, 테스트 348건과 73건",
   },
   {
     slug: "travill-v1",
@@ -34,6 +34,6 @@ export const projects: ProjectRow[] = [
     slug: "final",
     title: "최종 프로젝트",
     meta: "준비 중",
-    description: "타겟 공고 역량 매트릭스의 빈칸을 채우는 3주 프로젝트 기획 중",
+    description: "출처를 확인하고 답하는 규정 상담 에이전트와 평가 게이트 (임시 주제, 3주 기획)",
   },
 ];
