@@ -1,39 +1,40 @@
 /*
- * 디자인 토큰은 이 파일 :root 한 곳에서만 정한다. 기준은 DESIGN.md(확정, 팔레트 A안)다.
+ * 디자인 토큰은 이 파일 :root 한 곳에서만 정한다. 기준은 DESIGN.md(단일 컬럼 엔지니어링 문서형)다.
  * 색은 3개(--bg, --ink, --accent)만 정하고, --surface·--muted·--border는
  * 그 3색을 섞어서 만든다. 여기 없는 색·크기·간격을 새로 만들지 않는다.
  */
 @import "tailwindcss";
 
 :root {
-  /* 색 3개: 배경 / 본문 / 강조 (DESIGN.md 2장 팔레트 A안) */
-  --bg: #FAFAF9;
-  --ink: #18181B;
-  --accent: #0F766E;
+  /* 색 3개: 배경 / 본문 / 강조 (DESIGN.md 2장 시안 1 딥 잉크 문서형, 기본 적용)
+     시안을 바꿀 때는 아래 세 줄만 DESIGN.md 2장 값으로 바꾼다. */
+  --bg: #FFFFFF;
+  --ink: #111111;
+  --accent: #1D3557;
 
-  /* 위 3색에서 파생 (새 색을 만들지 않는다, 비율도 바꾸지 않는다) */
+  /* 위 3색에서 파생 (새 색을 만들지 않는다, 비율도 바꾸지 않는다)
+     시안 2(흑백)만 --muted를 #525252로 직접 지정한다. */
   --surface: color-mix(in srgb, var(--ink) 3%, var(--bg));
   --muted: color-mix(in srgb, var(--ink) 62%, var(--bg));
   --border: color-mix(in srgb, var(--ink) 12%, var(--bg));
 
-  /* 글꼴 (DESIGN.md 3장 글꼴 A안): Pretendard는 layout.tsx에서 next/font/local로 불러온다 */
+  /* 글꼴 (DESIGN.md 3장): Pretendard는 layout.tsx에서 next/font/local로 불러온다 */
   --font-sans: var(--font-pretendard), "Pretendard", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
-  /* 레이아웃 (DESIGN.md 5장) */
-  --content-max: 1120px;
+  /* 레이아웃 (DESIGN.md 5장): 본문 단 하나의 폭 */
+  --content-max: 760px;
   --prose-max: 720px;
 }
 
-/* Small / Meta 단계(14px)의 줄 간격을 DESIGN.md 4장 값(1.5)에 맞춘다. */
+/* Small / Meta 단계(14px)의 줄 간격을 DESIGN.md 4장 값(1.6)에 맞춘다. */
 @theme {
   --text-sm: 0.875rem;
-  --text-sm--line-height: 1.5;
+  --text-sm--line-height: 1.6;
 }
 
-/* Tailwind 유틸리티(bg-bg, text-ink, text-muted, border-border 등)를 토큰에 연결.
-   font-sans·font-mono 유틸리티는 위 :root의 --font-sans·--font-mono를 그대로 쓴다(Tailwind 기본값보다 우선). */
+/* Tailwind 유틸리티(bg-bg, text-ink, text-muted, border-border 등)를 토큰에 연결. */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -43,19 +44,25 @@
   --color-border: var(--border);
 }
 
-/* 기본 요소 스타일은 base 레이어에 둔다(Tailwind 유틸리티가 덮어쓸 수 있게). */
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1.5rem;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    line-height: 1.7;
+    font-size: 1rem;
+    line-height: 1.75;
     word-break: keep-all;
     overflow-wrap: anywhere;
     /* 1440px·390px 모두에서 가로 스크롤이 생기지 않게 막는다 */
@@ -79,68 +86,89 @@
   }
 }
 
-/* ---------- 글자 크기 단계 (DESIGN.md 4장, 768px 미만은 390px 값) ---------- */
+/* ---------- 레이아웃과 글자 크기 단계 (DESIGN.md 4장·5장, 768px 미만은 390px 값) ---------- */
 @layer components {
+  /* 단 하나의 본문 단: 글자 폭 760px + 좌우 여백(모바일 20px, 데스크톱 24px) */
+  .page {
+    width: 100%;
+    max-width: calc(var(--content-max) + 48px);
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  /* 첫 화면 구역: 넉넉한 상하 여백과 얇은 가로선만으로 나눈다 */
+  .band {
+    border-top: 1px solid var(--border);
+    padding-block: 48px;
+  }
+
   .type-h1 {
-    font-size: 2rem;
-    line-height: 1.25;
+    font-size: 1.5rem;
+    line-height: 1.3;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   .type-h2 {
-    font-size: 1.5rem;
-    line-height: 1.35;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  .type-h3 {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     line-height: 1.4;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
 
-  .type-h4 {
+  .type-h3 {
     font-size: 1.0625rem;
     line-height: 1.5;
     font-weight: 600;
   }
 
   @media (min-width: 768px) {
-    .type-h1 {
-      font-size: 2.5rem;
+    .page {
+      padding-inline: 24px;
     }
 
-    .type-h2 {
+    .band {
+      padding-block: 64px;
+    }
+
+    .type-h1 {
       font-size: 1.75rem;
     }
 
-    .type-h3 {
-      font-size: 1.375rem;
-    }
-
-    .type-h4 {
-      font-size: 1.125rem;
+    .type-h2 {
+      font-size: 1.25rem;
     }
   }
 
-  /* 강조 숫자: 새 크기를 만들지 않고 H3 크기 + --accent + tabular-nums */
-  .metric {
+  /* 본문 안 링크: 얇은 밑줄, 마우스를 올리면 밑줄만 또렷해진다 */
+  .link {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--border);
+    text-underline-offset: 4px;
+  }
+
+  .link:hover,
+  .link:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  /* 머리말·꼬리말의 조용한 링크: 평소에는 밑줄 없이 --muted, 마우스를 올리면 --ink + 밑줄 */
+  .quiet-link {
+    color: var(--muted);
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+
+  .quiet-link:hover,
+  .quiet-link:focus-visible {
+    color: var(--ink);
+    text-decoration-line: underline;
+  }
+
+  .nums {
     font-variant-numeric: tabular-nums;
-  }
-
-  /* 카드: 마우스를 올리면 테두리 색만 바뀐다(위치·크기는 그대로) */
-  .card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    transition: border-color 150ms;
-  }
-
-  a.card:hover,
-  a.card:focus-visible {
-    border-color: var(--accent);
   }
 }
 
@@ -156,12 +184,12 @@
     margin-top: 1rem;
   }
 
-  /* 본문 h2 = H3 단계, h3 = H4 단계 (DESIGN.md 4장 케이스 본문 대응) */
+  /* 본문 h2 = H2 단계, h3 = H3 단계 (DESIGN.md 4장 케이스 본문 대응) */
   .prose-case h2 {
     margin-top: 3rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--border);
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     font-weight: 700;
     line-height: 1.4;
     letter-spacing: -0.01em;
@@ -169,6 +197,8 @@
 
   .prose-case h2:first-child {
     margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   .prose-case h3 {
@@ -180,23 +210,25 @@
 
   @media (min-width: 768px) {
     .prose-case h2 {
-      font-size: 1.375rem;
-    }
-
-    .prose-case h3 {
-      font-size: 1.125rem;
+      font-size: 1.25rem;
     }
   }
 
   .prose-case h4 {
     margin-top: 1.5rem;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .prose-case a {
     color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--border);
+    text-underline-offset: 4px;
+  }
+
+  .prose-case a:hover {
+    text-decoration-color: currentColor;
   }
 
   .prose-case ul,
@@ -217,8 +249,8 @@
   }
 
   .prose-case blockquote {
-    border-left: 3px solid var(--accent);
-    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 2px solid var(--border);
+    padding: 0 0 0 1rem;
     color: var(--muted);
   }
 
@@ -226,16 +258,14 @@
     font-family: var(--font-mono);
     font-size: 0.875em;
     background: var(--surface);
-    border: 1px solid var(--border);
     border-radius: 4px;
-    padding: 0.1em 0.35em;
+    padding: 0.1em 0.3em;
   }
 
   .prose-case pre {
     overflow-x: auto;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 4px;
     padding: 1rem;
     font-size: 0.875rem;
     line-height: 1.6;
@@ -243,29 +273,29 @@
 
   .prose-case pre code {
     background: none;
-    border: 0;
     padding: 0;
     font-size: inherit;
   }
 
-  /* 표는 감싸는 div에서만 가로 스크롤한다(페이지 전체는 스크롤하지 않음) */
+  /* 표는 감싸는 div에서만 가로 스크롤한다(페이지 전체는 스크롤하지 않음).
+     외곽 상자 없이 위·아래 가로선과 행 구분선만 둔다. */
   .prose-case .table-wrap {
     overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    border-top: 1px solid var(--muted);
+    border-bottom: 1px solid var(--muted);
   }
 
   .prose-case table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.875rem;
-    line-height: 1.5;
+    line-height: 1.6;
     font-variant-numeric: tabular-nums;
   }
 
   .prose-case th,
   .prose-case td {
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 0.75rem 0.5rem 0;
     border-bottom: 1px solid var(--border);
     text-align: left;
     vertical-align: top;
@@ -274,15 +304,12 @@
   /* 머리글은 한 줄, 본문 칸은 줄바꿈한다. 좁은 화면에서는 .table-wrap 안에서만 가로 스크롤한다. */
   .prose-case th {
     white-space: nowrap;
+    font-weight: 600;
+    border-bottom-color: var(--muted);
   }
 
   .prose-case td {
     min-width: 8rem;
-  }
-
-  .prose-case th {
-    background: var(--surface);
-    font-weight: 700;
   }
 
   .prose-case tr:last-child td {
@@ -296,7 +323,6 @@
   }
 
   .prose-case img {
-    border-radius: 6px;
     border: 1px solid var(--border);
   }
 }

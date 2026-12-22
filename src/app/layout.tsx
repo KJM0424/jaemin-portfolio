@@ -7,7 +7,7 @@ import { profile } from "@/data/profile";
 
 import "./globals.css";
 
-// Pretendard (SIL OFL 1.1, src/app/fonts/Pretendard-LICENSE.txt). DESIGN.md 3장 글꼴 A안.
+// Pretendard (SIL OFL 1.1, src/app/fonts/Pretendard-LICENSE.txt). DESIGN.md 3장.
 const pretendard = localFont({
   src: "./fonts/PretendardVariable.woff2",
   variable: "--font-pretendard",

@@ -12,20 +12,25 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg">
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="font-bold tracking-tight no-underline">
+    <header>
+      <Container className="flex items-baseline justify-between gap-4 pb-2 pt-6 md:pt-8">
+        <Link href="/" className="text-base font-bold text-ink no-underline">
           {profile.name}
         </Link>
         <nav aria-label="주요 메뉴">
-          <ul className="flex items-center gap-4 text-sm md:gap-6">
+          <ul className="flex items-baseline gap-4 text-sm md:gap-5">
             {NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-muted no-underline hover:text-ink">
+                <Link href={item.href} className="quiet-link">
                   {item.label}
                 </Link>
               </li>
             ))}
+            <li>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="quiet-link">
+                GitHub
+              </a>
+            </li>
           </ul>
         </nav>
       </Container>

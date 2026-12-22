@@ -3,11 +3,7 @@ type Props = {
   className?: string;
 };
 
-/** 페이지 공통 가로 폭과 좌우 여백. */
+/** 모든 페이지가 쓰는 단 하나의 본문 단(글자 폭 760px, globals.css `.page`). */
 export function Container({ children, className = "" }: Props) {
-  return (
-    <div className={`mx-auto w-full max-w-[var(--content-max)] px-5 sm:px-8 ${className}`}>
-      {children}
-    </div>
-  );
+  return <div className={`page ${className}`}>{children}</div>;
 }
