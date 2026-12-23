@@ -3,7 +3,7 @@
 # 새 케이스는 이 파일을 복사해 content/cases/<slug>.md 로 만든다.
 slug: example-slug            # 주소 /cases/<slug>. 파일 이름과 같게 둔다
 title: 케이스 제목             # 카드·페이지 제목
-subtitle: 한 줄 부제 · 기술     # 제목 아래 한 줄
+subtitle: 한 줄 부제            # 제목 아래 한 줄
 period: "[확인 필요]"          # 예: 2026.00 ~ 2026.00. 원본 기록으로 확인한 날짜만 쓴다
 status: 작성 중                # 작성 중 / 준비 중 / 완료 등. 비우면 배지를 숨긴다
 stack:                         # 실제로 쓴 기술만

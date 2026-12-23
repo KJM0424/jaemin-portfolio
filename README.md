@@ -4,8 +4,14 @@
 
 - GitHub Public 레포: https://github.com/KJM0424/jaemin-portfolio
 - 배포 주소: https://jaemin-portfolio-omega.vercel.app
-- 디자인 확정: 시안 3 딥 슬레이트(`#FAFAFA` / `#171717` / `#1E3A5F`), 760px 단일 컬럼 문서형, Pretendard 로컬 로드
+- 디자인 확정: 시안 3 딥 슬레이트(`#FAFAFA` / `#171717` / `#1E3A5F`), Pretendard 로컬 로드, 폭 1120px의 내용이 먼저 읽히는 글 카드형 포트폴리오(4판)
 - 기술: Next.js(App Router), TypeScript, Tailwind CSS, Vercel 배포
+
+사이트 구성(4판):
+
+- 첫 화면은 위에서부터 소개(이름, 직군, 한 줄 소개, 소개 문단. 이미지 없음), 대표 역량 3개, 프로젝트 글 카드 7개(캠프 프로젝트: Travill 2차, Travill 1차, 최종 프로젝트. 이전 프로젝트: CrewVoice, AI 스타트업 투자 평가 에이전트, RegTech Assistant, GCN-LSTM 로그 이상 탐지), 소개(작업 방식 문장, 쓰는 도구), 연락 순서입니다. 카드는 기간과 구분, 제목, 설명 한 문장, 목록 2줄, 태그, 링크로 짧게 적었습니다.
+- 케이스 상세(`/cases/travill-v2`, `/cases/travill-v1`, `/cases/final`)는 제목, 요약, 기간, 기술 태그 아래에 실제 화면 캡처 한 장을 두고, 고정 6단계 본문과 목차, 다른 케이스 카드 2개로 이어집니다. 최종 프로젝트는 화면 캡처가 없습니다.
+- 케이스 상세의 화면 캡처는 Travill 원본 레포의 실제 캡처 2장(2차 정산 화면, 1차 시작 화면)을 `public/images/`로 복사해 씁니다. 검증 캡처는 [`docs/screenshots/`](docs/screenshots/)에 있습니다: `desktop-home-1440.png`, `desktop-home-1440-fold.png`, `mobile-home-390.png`, `mobile-home-390-fold.png`, `desktop-v2-1440.png`, `mobile-v2-390.png`, `desktop-v1-1440.png`, `desktop-final-1440.png`, `desktop-404-1440.png`, 3색 시안 비교 `preview-theme-1-ink.png`, `preview-theme-2-mono.png`, `preview-theme-3-slate.png`.
 
 ## 1. 문서 링크
 
@@ -19,7 +25,7 @@
 | [`docs/최종기획_김재민.md`](docs/최종기획_김재민.md) | 최종 프로젝트 기획 1장. RAG와 평가 방향의 임시 주제(확정 전) |
 | [`docs/위임로그/김재민.md`](docs/위임로그/김재민.md) | 위임 로그 6칸(목표, 프롬프트, 결과, 검증, 수정, 배운 점) |
 | [`docs/영상대본.md`](docs/영상대본.md) | 시연 영상 대본(첫 화면, 케이스, 휴대폰 화면) |
-| [`docs/presentation/김재민_포트폴리오_발표.pdf`](docs/presentation/김재민_포트폴리오_발표.pdf) | 7분 발표 자료 PDF |
+| [`docs/presentation/김재민_포트폴리오_발표.pdf`](docs/presentation/김재민_포트폴리오_발표.pdf) | 7분 발표 자료 PDF 16:9 10쪽(나라는 브랜드, 포트폴리오를 이렇게 만든 이유, 다음 프로젝트 고민, 마무리) |
 | [`docs/ai-log.md`](docs/ai-log.md) | 위임할 때마다 남긴 원본 기록 |
 | [`prompts/`](prompts/) | 오케스트레이터 원본 프롬프트와 작업자별 위임 프롬프트 |
 | [`CLAUDE.md`](CLAUDE.md) | 모든 작업자가 먼저 읽는 공통 규칙 |
@@ -55,7 +61,8 @@ npm run build        # 배포용 빌드
 
 | 경로 | 내용 |
 |---|---|
-| `src/` | 사이트 코드(App Router, 컴포넌트, 마크다운 로더, 디자인 토큰, 프로필 데이터) |
+| `src/` | 사이트 코드(App Router, 컴포넌트, 마크다운 로더, 디자인 토큰, 프로필·프로젝트·화면 데이터) |
+| `public/images/` | 케이스 상세에 쓰는 실제 화면 캡처(케이스마다 한 장, Travill 원본 레포에서 복사) |
 | `content/cases/*.md` | 케이스 상세 원고. 사이트 코드 작업과 분리 |
 | `brand.md`, `DESIGN.md` | 브랜드·디자인의 유일한 기준 |
 | `docs/context/공고/` | 타겟 공고 본문 |
@@ -64,15 +71,15 @@ npm run build        # 배포용 빌드
 | `docs/최종기획_김재민.md` | 최종 프로젝트 기획 1장(임시 주제, 확정 전) |
 | `docs/위임로그/김재민.md` | 위임 로그 6칸 |
 | `docs/영상대본.md` | 시연 영상 대본 |
-| `docs/presentation/` | 7분 발표 자료(HTML 원본과 PDF) |
-| `docs/screenshots/` | 1440px·390px·404 검증 캡처와 3색 시안 캡처 |
+| `docs/presentation/` | 7분 발표 자료 10쪽(HTML 원본, PDF, 쪽별 PNG) |
+| `docs/screenshots/` | 1440px·390px 첫 화면 전체와 스크롤 전 화면, 케이스·404 검증 캡처, 3색 시안 캡처 |
 | `docs/ai-log.md` | 위임 원본 기록(오케스트레이터만 갱신) |
 | `prompts/` | `00_오케스트레이터.md`와 작업자별 위임 프롬프트 |
 | `submit/` | Google Drive 업로드용 사본. 역량매트릭스·최종기획 파일명에는 "발표"를 넣지 않음 |
 
 ## 5. AI 사용 지도
 
-"만든 도구"의 작업자는 모두 Claude Code(`claude-opus-5-5`)입니다. 작업 ID는 [`docs/ai-log.md`](docs/ai-log.md)의 위임 기록과 같습니다. `submit/` 정리(`T7-submit-pack`)와 날짜 표기 정리(`T8`, `T9`)까지 오케스트레이터 검증을 마쳤고, 화면 테스트 수 정정과 최종 프로젝트 임시 주제 작성(`T10`)을 반영했습니다.
+"만든 도구"의 작업자는 모두 Claude Code(`claude-opus-5-5`)입니다. 작업 ID는 [`docs/ai-log.md`](docs/ai-log.md)의 위임 기록과 같습니다. `submit/` 정리(`T7-submit-pack`), 화면 테스트 수 정정과 최종 프로젝트 임시 주제 작성(`T10`), 사이트 개편(`T11-site`, `T12-site`), 발표 자료 재구성(`T11-presentation`, `T12-presentation`)을 반영했습니다.
 
 | 부분 | 만든 도구 | 쓴 프롬프트·스킬 | 사람이 결정한 것 |
 |---|---|---|---|
@@ -92,11 +99,12 @@ npm run build        # 배포용 빌드
 | 발표 자료 PDF (`docs/presentation/`) | `T6-presentation-pdf` 완료. Claude Code 작업자 제작, 오케스트레이터 슬라이드 10장 육안 확인 | [`15_presentation_pdf.md`](prompts/15_presentation_pdf.md) | 7분 구성(기획 원본에 직접 적음), 시안 3 딥 슬레이트 |
 | 최종 프로젝트 기획 (`docs/최종기획_김재민.md`) | `T10` Claude Code 작업자 작성(`T6-docs-final` 빈칸 양식에 임시 주제를 채움) | [`14_final_plan_readme_log.md`](prompts/14_final_plan_readme_log.md), [`21_final_plan_site.md`](prompts/21_final_plan_site.md) | RAG와 평가 방향으로 일단 임시 작성하기. 주제 확정과 진행은 본인 |
 | 제출 사본 정리 (`submit/`) | `T7-submit-pack` 완료. 오케스트레이터가 원본과 사본의 바이트 일치를 확인 | [`16_submit_package.md`](prompts/16_submit_package.md) | 제출 파일 구성과 파일명 규칙(역량매트릭스·최종기획에 "발표" 미포함), Google Drive 업로드는 본인이 직접 |
-| 날짜 표기 정리 (`brand.md`, `DESIGN.md`, 역량매트릭스, 발표 자료) | `T8`·`T9` 완료. Claude Code 작업자 2명이 달력 날짜를 모두 지웠다가, 사용자 정정 뒤 준비 진행 날짜만 지운 상태로 되돌림. 오케스트레이터가 `git diff`로 남은 줄을 한 줄씩 확인 | [`17_strip_dates_docs_site.md`](prompts/17_strip_dates_docs_site.md), [`18_strip_dates_presentation.md`](prompts/18_strip_dates_presentation.md), [`19_date_scope_docs_site.md`](prompts/19_date_scope_docs_site.md), [`20_date_scope_presentation.md`](prompts/20_date_scope_presentation.md) | 지울 날짜의 범위. 3차 준비 진행 날짜만 지우고 프로젝트 기간, 서비스 종료일, 공고 마감일은 남기기 |
 | 화면 테스트 수 정정 (67 → 73) | `T10`. 오케스트레이터가 Travill 2차 레포에서 `npx vitest run`을 직접 돌려 73개 통과를 확인, Claude Code 작업자가 6곳 수정 | [`21_final_plan_site.md`](prompts/21_final_plan_site.md), [`23_presentation_final_topic.md`](prompts/23_presentation_final_topic.md) | 케이스 숫자를 실행 결과에 맞추기 |
+| 사이트 개편 (`src/`, `public/images/`) | `T11-site`, `T12-site` 완료. Claude Code 작업자가 3판에서 실제 화면 캡처와 큰 프로젝트 카드, 이전 프로젝트 카드를 넣었고, 작업자가 이미지 생성 도구로 만든 그림과 계좌번호가 보이는 화면을 걸러 냄. 4판에서 첫 화면 캡처를 모두 빼고 프로젝트 글 카드 7개로 줄임(첫 화면 높이 1440px에서 5,043px에서 2,985px로). 케이스 상세 이미지는 한 장씩. 오케스트레이터가 빌드, 1440 첫 화면 조건, 카드 문장 대조를 확인 | [`24_site_portfolio_redesign.md`](prompts/24_site_portfolio_redesign.md), [`29_site_compact_v4.md`](prompts/29_site_compact_v4.md) | 문서형 화면이 이력서처럼 보인다는 판단, 화면 캡처를 넣은 판이 길고 작동 화면이 앞선다는 판단, 내용이 먼저 읽히게 짧게 줄이라는 지시 |
+| 발표 자료 재구성 (`docs/presentation/`) | `T11-presentation`, `T12-presentation`. Claude Code 작업자가 Travill 서비스 설명을 빼고 11쪽으로 다시 쓴 뒤, 사용자가 정한 흐름의 10쪽(표지, 나라는 브랜드, 포트폴리오를 이렇게 만든 이유 3쪽, 다음 프로젝트 고민 4쪽, 마무리)으로 다시 씀. 오케스트레이터가 쪽별 PNG를 확인 | [`25_presentation_brand_story.md`](prompts/25_presentation_brand_story.md), [`27_presentation_reexport.md`](prompts/27_presentation_reexport.md), [`30_presentation_next_project_story.md`](prompts/30_presentation_next_project_story.md), [`32_presentation_reexport_v4.md`](prompts/32_presentation_reexport_v4.md) | 서비스 설명을 빼라는 지시, 포트폴리오는 내용 중심으로 깔끔하게만 만들었고 대신 다음 프로젝트 주제를 고민했다는 발표 흐름 |
 
 - [`docs/ai-log.md`](docs/ai-log.md)에는 작업마다 준 프롬프트 파일을 기록했습니다. 작업자별 스킬 사용은 기록하지 않아서 표에 적지 않았습니다.
-- 검증을 마친 작업은 위임 로그에 옮겼습니다(검증 완료 17건). 날짜 표기 정리(`T8`, `T9`)와 화면 테스트 수 정정(`T10`)까지 반영했습니다.
+- 검증을 마친 작업은 위임 로그에 옮겼습니다(검증 완료 18건). 사이트 개편(`T11-site`, `T12-site`)과 발표 자료 재구성(`T11-presentation`, `T12-presentation`)까지 반영했습니다.
 
 ## 6. 검증과 공개 보안 원칙
 
@@ -110,8 +118,8 @@ npm run build        # 배포용 빌드
 | 민감정보 | 키, 토큰, `.env` 내용, 휴대폰 번호, 집 주소, 다른 사람 실명을 grep으로 찾고 걸린 줄은 하나씩 열어 확인 |
 | 실제 AI 사용 시각 | HH:MM 형식 작업 시각과 일 단위 미만 작업 표현을 넣지 않음. 서비스 성능 수치와 프로젝트 월·일 단위 기간은 예외 |
 | 사람 표기 | 팀원, 강사처럼 역할로만 씀 |
-| 준비 진행 날짜 | 문서 작성일, 개편 날짜처럼 이 포트폴리오를 준비한 날짜를 넣지 않음(`CLAUDE.md` 3장 7번). 프로젝트 기간과 서비스 종료일 같은 날짜는 예외 |
 | 낡은 근거 | 원본 문서끼리 값이 다르면 실행 결과를 우선함(화면 테스트 67 → 73 정정 사례) |
+| 화면 캡처 | 실제 화면 캡처만 쓰고 한 장씩 열어 확인함. 이미지 생성 도구로 만든 그림, 계좌번호나 예금주가 보이는 화면, 스크롤 중에 찍혀 위쪽이 잘린 화면은 뺌 |
 
 ```bash
 grep -rnEi "sk-|api[_-]?key|secret|token|01[0-9]-?[0-9]{3,4}-?[0-9]{4}" \
