@@ -33,6 +33,13 @@ export type CaseMeta = {
   stack: string[];
   summary: string;
   links: CaseLink[];
+  /** 머리 아래 화면 이미지. public/ 기준 경로(/images/...)만 받는다. */
+  cover: CaseCover[];
+};
+
+export type CaseCover = {
+  src: string;
+  alt: string;
 };
 
 export type CaseDoc = CaseMeta & {
@@ -66,6 +73,15 @@ function asLinks(value: unknown): CaseLink[] {
   return links;
 }
 
+/** 머리말 cover(경로 목록)와 coverAlt(같은 순서의 설명 목록)를 짝짓는다. /images/ 아래 경로만 허용한다. */
+function asCovers(srcs: unknown, alts: unknown): CaseCover[] {
+  const paths = asStringArray(srcs);
+  const texts = asStringArray(alts);
+  return paths
+    .map((src, index) => ({ src, alt: texts[index] ?? "" }))
+    .filter((item) => /^\/images\/[\w./-]+$/.test(item.src) && !item.src.includes(".."));
+}
+
 function toMeta(fileSlug: string, data: Record<string, unknown>): CaseMeta {
   return {
     slug: asString(data.slug, fileSlug) || fileSlug,
@@ -76,6 +92,7 @@ function toMeta(fileSlug: string, data: Record<string, unknown>): CaseMeta {
     stack: asStringArray(data.stack),
     summary: asString(data.summary),
     links: asLinks(data.links),
+    cover: asCovers(data.cover, data.coverAlt),
   };
 }
 

@@ -1,7 +1,7 @@
 ---
 slug: travill-v1
 title: "Travill 1차"
-subtitle: "여행 영수증 AI 정산 MVP · Streamlit + Gemini / Ollama"
+subtitle: "여행 영수증 AI 정산 MVP"
 period: "2026.11.01 ~ 2026.11.03"
 status: ""
 stack:
@@ -17,6 +17,12 @@ links:
     href: https://github.com/KJM0424/travel-bill-wanted1
   - label: 배포 서비스
     href: https://travill.streamlit.app/
+cover:
+  - /images/travill-v1/start.png
+  - /images/travill-v1/trip.png
+coverAlt:
+  - "Travill 1차 시작 화면. 영수증 올리기부터 여행 돌아보기까지 4단계 안내"
+  - "Travill 1차 정산 결과의 여행 돌아보기 화면. 결제 13번 요약과 지도"
 ---
 
 ## 문제

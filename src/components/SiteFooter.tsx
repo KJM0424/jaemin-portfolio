@@ -6,7 +6,7 @@ export function SiteFooter() {
   return (
     <footer>
       <Container>
-        <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-border py-8 text-sm text-muted">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 py-8 text-sm text-muted">
           <p>{profile.name}</p>
           <div className="flex gap-5">
             <a href={`mailto:${profile.email}`} className="quiet-link">
