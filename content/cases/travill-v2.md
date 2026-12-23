@@ -21,13 +21,9 @@ links:
   - label: 백엔드 상태 확인
     href: https://travill.onrender.com/health
 cover:
-  - /images/travill-v2/04-expenses.png
   - /images/travill-v2/07-settle.png
-  - /images/travill-v2/10-defense-not-receipt.png
 coverAlt:
-  - "Travill 2차 결제 내역 화면. 날짜별로 묶인 결제 7건과 합계 477,000원"
   - "Travill 2차 정산 화면. 누가 누구에게 얼마를 보낼지와 사람별 금액"
-  - "Travill 2차 오류 안내 화면. 영수증이 아닌 사진을 올리면 직접 입력을 안내한다"
 ---
 
 ## 문제

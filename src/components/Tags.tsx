@@ -8,7 +8,7 @@ type Props = {
 export function Tags({ items, label = "쓴 기술", className = "" }: Props) {
   if (items.length === 0) return null;
   return (
-    <ul aria-label={label} className={`flex flex-wrap gap-2 ${className}`}>
+    <ul aria-label={label} className={`flex flex-wrap gap-x-2 gap-y-1.5 ${className}`}>
       {items.map((item) => (
         <li key={item} className="tag">
           {item}

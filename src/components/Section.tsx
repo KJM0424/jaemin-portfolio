@@ -18,7 +18,7 @@ export function Section({ id, title, lead, className = "", children }: Props) {
           {title}
         </h2>
         {lead ? <p className="type-lead text-measure mt-3">{lead}</p> : null}
-        <div className="mt-10">{children}</div>
+        <div className="mt-8">{children}</div>
       </Container>
     </section>
   );

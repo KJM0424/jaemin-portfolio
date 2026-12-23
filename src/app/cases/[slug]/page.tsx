@@ -37,14 +37,12 @@ function isPlaceholder(text: string): boolean {
   return text.trim().startsWith("[");
 }
 
-/** 머리말 cover 경로를 화면 목록(크기 포함)과 맞춘다. 목록에 없는 경로는 건너뛴다. */
-function coverShots(doc: CaseMeta): Screen[] {
-  const shots: Screen[] = [];
-  for (const item of doc.cover) {
-    const screen = findScreen(item.src);
-    if (screen) shots.push({ ...screen, alt: item.alt || screen.alt });
-  }
-  return shots;
+/** 머리말 cover 첫 항목을 화면 목록(크기 포함)과 맞춘다. 케이스마다 한 장만 쓴다. */
+function coverShot(doc: CaseMeta): Screen | null {
+  const item = doc.cover[0];
+  if (!item) return null;
+  const screen = findScreen(item.src);
+  return screen ? { ...screen, alt: item.alt || screen.alt } : null;
 }
 
 function OtherCases({ current, all }: { current: string; all: CaseMeta[] }) {
@@ -69,7 +67,7 @@ function OtherCases({ current, all }: { current: string; all: CaseMeta[] }) {
               <Link href={`/cases/${item.slug}`} className="card block h-full p-5 no-underline md:p-6">
                 <span className="nums block text-sm text-muted">{card?.kind ?? item.status}</span>
                 <span className="card-title type-h3 mt-1 inline-block">{item.title}</span>
-                <span className="mt-1 block">{card?.headline ?? item.subtitle}</span>
+                <span className="mt-1 block">{card?.description ?? item.subtitle}</span>
               </Link>
             </li>
           );
@@ -91,7 +89,7 @@ export default async function CasePage({ params }: Props) {
 
   const period = doc.period && !isPlaceholder(doc.period) ? doc.period : "";
   const summary = doc.summary && !isPlaceholder(doc.summary) ? doc.summary : "";
-  const shots = coverShots(doc);
+  const shot = coverShot(doc);
 
   return (
     <Container className="pb-16 pt-8 md:pb-24 md:pt-10">
@@ -128,9 +126,7 @@ export default async function CasePage({ params }: Props) {
           </dl>
         ) : null}
 
-        {shots.length > 0 ? (
-          <ScreenFrame shots={shots} priority shotWidth={240} className="mt-10 py-8 md:py-12" />
-        ) : null}
+        {shot ? <ScreenFrame shot={shot} width={220} className="mt-8" /> : null}
       </header>
 
       <div className="mt-12 border-t border-border pt-10 md:mt-16 md:pt-12 lg:grid lg:grid-cols-[10rem_minmax(0,var(--prose-max))] lg:gap-16">

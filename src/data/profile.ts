@@ -12,11 +12,6 @@ export type Strength = {
   evidence: { label: string; href: string }[];
 };
 
-/** 일하는 방식 4단계. 실제 순서가 있어 번호를 붙여 보여 준다(brand.md 6장 근거 표). */
-export type WorkStep = {
-  title: string;
-  text: string;
-};
 
 export type AboutItem = {
   label: string;
@@ -34,7 +29,6 @@ export type Profile = {
   email: string;
   github: string;
   about: AboutItem[];
-  workSteps: [WorkStep, WorkStep, WorkStep, WorkStep];
 };
 
 const CASE_V1 = { label: "Travill 1차 케이스", href: "/cases/travill-v1" };
@@ -46,7 +40,7 @@ export const profile: Profile = {
   tagline: "AI가 낸 결과를 정답표로 재서 확인하고, 고친 뒤 다시 재서 서비스로 배포하는 개발자",
   intro: [
     "AI가 코드를 빠르게 써 주는 지금, 개발자의 일은 무엇을 만들고 어떻게 확인할지 정하는 데 있다고 생각합니다. 결과가 그럴듯해 보여도 직접 테스트하고 다시 측정해 근거를 확인한 뒤에야 일을 끝냅니다.",
-    "겉으로 잘 돌아가는 AI 기능에서 틀린 곳을 찾아내는 일은 자신 있습니다. 아래는 여행 정산 서비스 Travill을 직접 설계하고 배포 서버와 실제 기기에서 검증하며 고친 기록입니다.",
+    "겉으로 잘 돌아가는 AI 기능에서 틀린 곳을 찾아내는 일은 자신 있습니다. 결과가 예상과 다르면 모델을 고치기 전에 데이터와 처리 과정을 거슬러 올라가 원인을 찾습니다.",
   ],
   strengths: [
     {
@@ -83,12 +77,6 @@ export const profile: Profile = {
       label: "작업 방식",
       text: "설계 문서와 검증 기준을 먼저 정한 뒤 구현을 나누고, 결과는 정답표 측정과 실제 화면 확인으로 대조합니다. 코드를 빠르게 만드는 것보다 틀린 곳을 찾아 고친 근거를 남기는 데 시간을 씁니다.",
     },
-  ],
-  workSteps: [
-    { title: "설계", text: "무엇을 만들지와 API 계약을 설계 문서로 먼저 정합니다." },
-    { title: "나눠 맡기기", text: "작업을 트랙으로 나눠 AI 작업자에게 맡깁니다." },
-    { title: "측정과 대조", text: "결과를 정답표, 배포 서버 측정, 실제 화면 사용으로 대조합니다." },
-    { title: "다시 재기", text: "틀린 점을 기록하고 고친 뒤 같은 기준으로 다시 잽니다." },
   ],
 };
 
